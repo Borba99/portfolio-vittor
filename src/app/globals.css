@@ -1,1 +1,107 @@
 @import 'tailwindcss';
+
+/*
+ * O mundo visual do site: papel claro e tinta preta, sem cor de destaque.
+ * A referencia e uma landing de moda, fundo bege quente e tipografia display
+ * enorme com tracking negativo, rotulos minusculos em caixa alta bem
+ * espacados, e fios finos separando as secoes. Nada de cartao arredondado,
+ * nada de gradiente, nada de sombra: so papel, tinta e fio.
+ */
+
+@theme {
+  --color-papel: #eceae5;
+  --color-tinta: #0a0a0a;
+
+  /*
+   * A familia da tinta, para texto sobre o papel.
+   * tinta-suave e o texto secundario: mais clara que a tinta, mas com folga
+   * grande de contraste (8.86:1 contra o papel) porque ele carrega legenda e
+   * corpo de texto mais longo, nao so titulo.
+   */
+  --color-tinta-suave: #423e35;
+
+  /*
+   * A familia do papel, para texto sobre as faixas de tinta (full bleed
+   * pretas). apagado e o texto secundario dessas faixas: mede 4.82:1 contra
+   * a tinta, ja no cinza mais escuro do degrade que ainda fecha o AA. Nao
+   * escureca mais: um passo abaixo (#7a766d) mede 4.37:1 e reprova. Quem
+   * guarda esse piso e o contraste.test.ts.
+   */
+  --color-apagado: #817d73;
+
+  /* O fio que separa secao, rotulo e coluna. Nao e texto, entao nao entra no
+     teste de contraste, mas ainda assim fica acima do minimo de 3:1 que a
+     WCAG 1.4.11 pede para o limite de um componente (mede 4.11:1 contra o
+     papel). */
+  --color-fio: #76705f;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--fonte-display), 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Sem palavra sozinha na ultima linha de um paragrafo. */
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-tinta);
+    color: var(--color-papel);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+
+  a {
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: from-font;
+  }
+}
+
+@layer components {
+  /* Rotulo minusculo em caixa alta, a marca registrada da referencia visual:
+     "FASHION THAT MOVES WITH YOU" em letras pequenas e bem espacadas. */
+  .rotulo {
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+  }
+
+  /* O titulo enorme, peso 800/900 de verdade, tracking negativo e
+     line-height apertado para a letra quase se tocar. O tamanho e fluido
+     (clamp) porque a tela vai de celular a desktop sem um breakpoint fixo
+     definir "o tamanho do titulo": ele cresce junto com a viewport. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    font-size: clamp(2.75rem, 1.6rem + 7vw, 8.5rem);
+  }
+
+  /* O fio fino que fecha uma secao ou sublinha um rotulo. */
+  .fio {
+    height: 1px;
+    border: none;
+    background-color: var(--color-fio);
+  }
+}
