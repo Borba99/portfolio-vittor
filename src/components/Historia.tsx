@@ -9,6 +9,14 @@ import { HISTORIA } from '@/conteudo/historia';
  * clara que diz de cara o fato que sustenta a secao inteira, antes de qualquer
  * paragrafo.
  *
+ * O titulo da secao, para o leitor de tela, e o `h2` "Historia" em caixa alta,
+ * exatamente como "Ate aqui" e o h2 da FaixaNumeros: e o estilo fixado da
+ * casa, titulo de secao sempre em caixa alta. `HISTORIA.frase` NAO e o h2: e
+ * um paragrafo de destaque, grande e em serifa italica, igual ao trecho curto
+ * que a Capa ja usa dentro do h1 dela para quebrar o bloco pesado. Fazer da
+ * frase inteira o heading, minuscula e serifada, criaria um segundo idioma
+ * visual de titulo so para esta secao.
+ *
  * O coracao da secao e a distincao que `historia.ts` registra: a faculdade e
  * onde ele aprendeu a programar, nunca de onde saiu um projeto. Os cinco
  * sistemas ele foi buscar sozinho, fora dela. `HISTORIA.frase` diz isso antes
@@ -26,14 +34,14 @@ export function Historia() {
   return (
     <section id="historia" aria-labelledby="historia-titulo" className="bg-tinta text-papel">
       <div className="limite py-16 sm:py-24">
-        <p className="rotulo text-apagado">História</p>
+        <h2 id="historia-titulo" className="rotulo text-apagado">
+          História
+        </h2>
         <div aria-hidden="true" className="fio mt-3 w-10 bg-apagado" />
 
         <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 id="historia-titulo" className="frase-historia font-serif italic">
-              {HISTORIA.frase}
-            </h2>
+            <p className="frase-historia font-serif italic">{HISTORIA.frase}</p>
 
             {HISTORIA.paragrafos.map((paragrafo) => (
               <p key={paragrafo} className="mt-6 max-w-[56ch] text-apagado">
