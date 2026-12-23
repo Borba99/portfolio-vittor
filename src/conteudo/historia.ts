@@ -14,14 +14,14 @@
  * repositório.
  */
 
-export const HISTORIA = {
+export const HISTORIA: { frase: string; paragrafos: string[] } = {
   frase: 'Começou a programar em 2024, na faculdade. Os sistemas ele foi buscar sozinho, fora dela.',
   paragrafos: [
     'Começou a programar em 2024, na faculdade. Cursa Engenharia de Software na Católica (UCB) e ainda não se formou.',
     'Os cinco sistemas deste site ele foi buscar sozinho, fora da faculdade. Nenhum deles é trabalho de disciplina: a faculdade é onde ele aprendeu, não de onde saiu o que construiu.',
     'O primeiro trabalho pago foi o SGF, da transportadora A3, em maio de 2026. De lá para cá, são cinco sistemas em sete meses.',
   ],
-} as const;
+};
 
 export const LINHA_DO_TEMPO: { ano: string; o_que: string }[] = [
   { ano: '2024', o_que: 'Começa a programar, na faculdade, na Católica (UCB).' },
