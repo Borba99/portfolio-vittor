@@ -98,6 +98,75 @@
     font-size: clamp(2.75rem, 1.6rem + 7vw, 8.5rem);
   }
 
+  /* O titulo de uma secao: o mesmo desenho do .display, um degrau abaixo.
+     Existe para a pagina ter uma escada de tres tamanhos (capa, secao,
+     projeto) em vez de dois tamanhos e um monte de ajuste solto. Fluido pelo
+     mesmo motivo do .display: a tela vai de 360 a monitor grande. */
+  .titulo-secao {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 5rem);
+  }
+
+  /* O titulo de um projeto, o terceiro degrau. Fica abaixo do titulo de secao
+     de proposito: sao cinco deles na pagina, e cinco titulos do tamanho do da
+     secao transformariam a lista num berreiro. */
+  .titulo-projeto {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+  }
+
+  /* O numero da faixa preta. Grande o bastante para ser a primeira coisa que
+     se le na faixa, e ainda assim menor que o titulo da capa: sao quatro deles
+     lado a lado, e em 360 a faixa quebra em duas colunas. */
+  .numero {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    font-size: clamp(2.75rem, 1.9rem + 4vw, 5.5rem);
+  }
+
+  /* O "mil" que acompanha um numero: palavra de rotulo dentro do corpo do
+     numero. Em em, para encolher junto com ele. */
+  .numero-sufixo {
+    font-size: 0.3em;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+
+  /* O resumo de um <details>, sem o triangulo que cada navegador desenha de um
+     jeito. A marca e o sinal de mais a direita, que gira 45 graus e vira um x
+     quando abre: sinal sem palavra, que nao precisa de traducao e nao muda de
+     largura ao abrir. */
+  .resumo-caso {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .resumo-caso::-webkit-details-marker {
+    display: none;
+  }
+
+  .marca-mais {
+    transition: transform 150ms ease;
+  }
+
+  details[open] > .resumo-caso .marca-mais {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marca-mais {
+      transition: none;
+    }
+  }
+
   /* O fio fino que fecha uma secao ou sublinha um rotulo. */
   .fio {
     height: 1px;
