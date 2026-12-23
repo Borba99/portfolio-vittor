@@ -9,11 +9,15 @@ import { PROJETOS } from '@/conteudo/projetos';
  * O site vai para o ar antes de o Vittor entregar os dados de contato de
  * verdade. WhatsApp, e-mail, LinkedIn, GitHub e o PDF do currículo nascem
  * `null` em `vittor.ts`, e é esse `null` que faz o botão de contato sumir da
- * tela em vez de publicar um link morto na frente de um recrutador. Este
- * arquivo é o que impede dois jeitos de estragar isso: um texto de mentira
- * (SEU_NUMERO, exemplo@email.com) ocupando o lugar de um campo que devia estar
- * vazio, e um link de verdade apontando para onde não devia, como o
- * repositório fechado de um projeto ou o sistema de uma transportadora.
+ * tela em vez de publicar um link morto na frente de um recrutador.
+ *
+ * A garantia de verdade não vem de adivinhar se uma string "parece"
+ * placeholder, porque essa pergunta não tem resposta confiável: nenhuma
+ * lista de palavras separa `nome@empresa.com` de um e-mail de verdade. A
+ * garantia vem de exigir carimbo de conferência (`conferidoEm`) em todo
+ * campo não nulo, validado mais abaixo. `TERMOS_SUSPEITOS` e
+ * `FORMA_PLAUSIVEL` continuam aqui como rede barata, pega cedo o erro mais
+ * grosseiro, mas não são a proteção real.
  */
 
 /** Varre qualquer valor, recursivamente, e devolve toda string que começa com http. */
@@ -31,19 +35,24 @@ function urlsEm(valor: unknown): string[] {
 function linksDeTodoOSite(): string[] {
   const deVittor = [
     linkWhatsApp('Olá! Vi o seu portfólio e queria conversar.'),
-    VITTOR.linkedin,
-    VITTOR.github,
-    VITTOR.curriculo,
+    VITTOR.linkedin?.valor ?? null,
+    VITTOR.github?.valor ?? null,
+    VITTOR.curriculo?.valor ?? null,
   ];
   return [...deVittor, ...urlsEm(PROJETOS)].filter((url): url is string => url !== null);
 }
 
 /**
  * Palavras e pedaços que aparecem em contato de mentira, em português e em
- * inglês, com e sem hífen. Essa lista sozinha é jogo de gato e rato: quem
- * inventa placeholder novo escapa dela. Ela é só a primeira trava; a segunda,
- * `FORMA_PLAUSIVEL` logo abaixo, pega pelo lado oposto, exigindo que o valor
- * tenha mesmo cara de link ou endereço de verdade.
+ * inglês, com e sem hífen.
+ *
+ * ATENÇÃO, antes de completar esta lista: ela NÃO é a garantia contra
+ * placeholder. É jogo de gato e rato, e quem inventa um novo (`nome@empresa.com`,
+ * `foo@example.org`, `username`) escapa dela para sempre, porque "isto parece
+ * mentira" não é uma pergunta que um teste estático decide. A garantia real é
+ * o carimbo de conferência, testado em `todo contato não nulo tem carimbo de
+ * conferência válido e não futuro`, mais abaixo. Esta lista só pega o erro
+ * mais grosseiro, antes mesmo de chegar lá.
  */
 const TERMOS_SUSPEITOS: RegExp[] = [
   /seu[-_a-z]/i,
@@ -65,10 +74,9 @@ function temTermoSuspeito(valor: string): boolean {
 }
 
 /**
- * A forma que cada campo de contato precisa ter quando não é `null`. Um
- * valor sem essa forma reprova mesmo sem nenhum termo suspeito: é a segunda
- * trava, pelo lado de "isso tem cara de verdade" em vez de só "isso não tem
- * cara de mentira".
+ * A forma que cada campo de contato precisa ter quando não é `null`. Mesma
+ * ressalva da lista acima: isto pega forma errada (link sem `/in/`, sem
+ * `.pdf`), não decide se o valor é verdadeiro. Quem decide isso é o carimbo.
  */
 const FORMA_PLAUSIVEL: Partial<Record<keyof typeof VITTOR, RegExp>> = {
   email: /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i,
@@ -78,15 +86,34 @@ const FORMA_PLAUSIVEL: Partial<Record<keyof typeof VITTOR, RegExp>> = {
 };
 
 /**
- * Um campo de VITTOR é mentira quando carrega termo suspeito ou quando, tendo
+ * Um valor é mentira grosseira quando carrega termo suspeito ou quando, tendo
  * forma exigida, não a cumpre. Campo sem forma exigida (nome, papel,
  * credencial, whatsapp, que tem teste próprio de dígitos) só passa pela
- * primeira trava.
+ * primeira trava. De novo: passar por aqui não prova verdade, só descarta o
+ * óbvio.
  */
 function contatoDeMentira(campo: string, valor: string): boolean {
   if (temTermoSuspeito(valor)) return true;
   const forma = FORMA_PLAUSIVEL[campo as keyof typeof VITTOR];
   return forma !== undefined && !forma.test(valor);
+}
+
+/**
+ * Valida `AAAA-MM-DD` de verdade, não só o formato: `2026-02-30` tem a forma
+ * certa e não é uma data (fevereiro não tem 30 dias), e isso rejeita. Também
+ * rejeita data no futuro, porque ninguém confere um dado "amanhã".
+ */
+function carimboValido(conferidoEm: string): boolean {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(conferidoEm);
+  if (!m) return false;
+  const ano = Number(m[1]);
+  const mes = Number(m[2]);
+  const dia = Number(m[3]);
+  const data = new Date(Date.UTC(ano, mes - 1, dia));
+  const dataExiste =
+    data.getUTCFullYear() === ano && data.getUTCMonth() === mes - 1 && data.getUTCDate() === dia;
+  if (!dataExiste) return false;
+  return data.getTime() <= Date.now();
 }
 
 describe('links do site', () => {
@@ -98,15 +125,30 @@ describe('links do site', () => {
     }
   });
 
-  it('nenhum contato de mentira sobrou', () => {
+  it('nenhum contato de mentira grosseira sobrou', () => {
     for (const [campo, valor] of Object.entries(VITTOR)) {
       if (valor === null) continue;
-      expect(contatoDeMentira(campo, String(valor)), `${campo} ainda é texto de mentira`).toBe(false);
+      const texto = typeof valor === 'string' ? valor : valor.valor;
+      expect(contatoDeMentira(campo, texto), `${campo} ainda é texto de mentira`).toBe(false);
+    }
+  });
+
+  /**
+   * Este é o teste que de fato impede publicar contato que ninguém conferiu:
+   * todo campo de contato não nulo precisa de um carimbo de conferência
+   * válido e não futuro. Sem carimbo, reprova, não importa quão plausível o
+   * valor pareça.
+   */
+  it('todo contato não nulo tem carimbo de conferência válido e não futuro', () => {
+    for (const [campo, valor] of Object.entries(VITTOR)) {
+      if (valor === null || typeof valor === 'string') continue;
+      expect(valor.conferidoEm, `${campo} sem carimbo de conferência`).toBeTruthy();
+      expect(carimboValido(valor.conferidoEm), `${campo} com carimbo inválido ou no futuro`).toBe(true);
     }
   });
 
   it('contato ausente vira null, nunca texto inventado', () => {
-    expect(VITTOR.whatsapp === null || /^\d{10,11}$/.test(VITTOR.whatsapp)).toBe(true);
+    expect(VITTOR.whatsapp === null || /^\d{10,11}$/.test(VITTOR.whatsapp.valor)).toBe(true);
   });
 });
 

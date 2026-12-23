@@ -6,29 +6,44 @@
  * hoje nenhum dos cinco campos abaixo (whatsapp, email, linkedin, github,
  * curriculo) existe de fato, então todos nascem `null`. É esse `null` que faz
  * o componente esconder o botão de contato em vez de publicar um link morto
- * ou um texto de exemplo (tipo SEU_NUMERO ou exemplo@email.com) na frente de
- * um recrutador. A Tarefa 10 preenche os valores reais; o teste em
- * `__tests__/links.test.ts` é o que impede um placeholder de ocupar o lugar
- * de um `null` nesse meio tempo.
+ * na frente de um recrutador.
+ *
+ * "Esta string parece um placeholder?" não tem resposta confiável: nenhuma
+ * lista de palavras separa `nome@empresa.com` de um e-mail de verdade, e todo
+ * teste estático que tentar adivinhar isso perde, cedo ou tarde, para um
+ * texto novo que passa por verdadeiro sem ser. A pergunta que dá para
+ * decidir é outra: um humano confirmou este valor? Por isso cada campo de
+ * contato não é mais uma string solta: é um carimbo de conferência,
+ * `{ valor: string; conferidoEm: string }` (`conferidoEm` em AAAA-MM-DD), ou
+ * `null` enquanto o dado não existir. O teste em `__tests__/links.test.ts`
+ * exige esse carimbo em todo campo não nulo, e o rejeita se faltar, se não
+ * for uma data válida, ou se for uma data no futuro.
+ *
+ * Tarefa 10, ao preencher qualquer um destes campos: escreva `valor` e
+ * `conferidoEm` na MESMA edição. `conferidoEm` não é a data de hoje nem a
+ * data do commit: é a data em que uma pessoa, você, conferiu esse dado com o
+ * Vittor. Sem essa conferência, o campo continua `null`.
  */
+
+type Contato = { valor: string; conferidoEm: string } | null;
 
 export const VITTOR = {
   nome: 'Vittor Borba',
   papel: 'Desenvolvedor júnior',
   credencial: 'Cursando Engenharia de Software na Católica (UCB)',
   /**
-   * Número do WhatsApp SEM o código do país: só DDD mais número, 10 ou 11
-   * dígitos (ex.: `61985300014`, igual ao do site da barbearia). `55` fica
-   * fixo dentro de `linkWhatsApp`, então não repita o `55` aqui, senão o link
-   * sai `5555...` e o botão aponta para um número que não existe. Ainda não
+   * `valor` é só DDD mais número, 10 ou 11 dígitos, SEM o código do país
+   * (ex.: `61985300014`, igual ao do site da barbearia). `55` fica fixo
+   * dentro de `linkWhatsApp`, então não repita o `55` aqui, senão o link sai
+   * `5555...` e o botão aponta para um número que não existe. Ainda não
    * entregue.
    */
-  whatsapp: null as string | null,
-  email: null as string | null,
-  linkedin: null as string | null,
-  github: null as string | null,
-  /** Link do PDF do currículo, hospedado fora deste repositório. */
-  curriculo: null as string | null,
+  whatsapp: null as Contato,
+  email: null as Contato,
+  linkedin: null as Contato,
+  github: null as Contato,
+  /** `valor` é o link do PDF do currículo, hospedado fora deste repositório. */
+  curriculo: null as Contato,
 };
 
 /**
@@ -39,5 +54,5 @@ export const VITTOR = {
  */
 export function linkWhatsApp(mensagem: string): string | null {
   if (VITTOR.whatsapp === null) return null;
-  return `https://wa.me/55${VITTOR.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+  return `https://wa.me/55${VITTOR.whatsapp.valor}?text=${encodeURIComponent(mensagem)}`;
 }
