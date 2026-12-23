@@ -12,6 +12,12 @@ import { PROJETOS } from '@/conteudo/projetos';
  * Os cinco entram numa `<ol>` porque a `ordem` de `projetos.ts` e uma ordem de
  * verdade, do sistema mais forte ao mais novo, e nao uma lista solta. Nenhuma
  * contagem e escrita a mao aqui: quem conta e a faixa de numeros, que calcula.
+ *
+ * A frase de abertura diz ordem de PROVA, e nao de calendario, porque e o que
+ * a lista faz de verdade: o Pedidos de Compra e de setembro de 2026 e aparece
+ * em quarto, depois da clinica, que e de dezembro. Quem quiser a ordem do
+ * tempo tem a linha do tempo da secao de historia; aqui manda a forca do que
+ * cada sistema prova.
  */
 export function ListaProjetos() {
   return (
@@ -23,8 +29,9 @@ export function ListaProjetos() {
         Os sistemas, um por um
       </h2>
       <p className="mt-6 max-w-[52ch] text-tinta-suave">
-        Do primeiro trabalho pago ao mais novo. Cada bloco diz em que pé o sistema está antes de
-        dizer o que ele faz, e o caso completo fica a um clique, para quem quiser o detalhe.
+        Na ordem da força da prova, do mais forte ao mais novo, e não na do calendário. Cada bloco
+        diz em que pé o sistema está antes de dizer o que ele faz, e o caso completo fica a um
+        clique, para quem quiser o detalhe.
       </p>
 
       <ol className="mt-14 flex flex-col gap-16 sm:mt-20 sm:gap-24">

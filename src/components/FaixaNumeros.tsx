@@ -1,5 +1,5 @@
 import { PROJETOS } from '@/conteudo/projetos';
-import { empresasAtendidas, totalSistemas } from '@/lib/projeto';
+import { empresasAtendidas, totalSistemas, type Projeto, type Situacao } from '@/lib/projeto';
 
 /**
  * A faixa preta de borda a borda, entre a capa e os projetos.
@@ -10,17 +10,82 @@ import { empresasAtendidas, totalSistemas } from '@/lib/projeto';
  * faz a referencia funcionar, a distancia entre o numero enorme e o rotulo
  * minusculo embaixo dele.
  *
- * Os dois primeiros numeros sao CALCULADOS a partir de `projetos.ts`. Nao e
- * preciosismo: numero escrito a mao e a maneira classica de o site envelhecer
- * mentindo, porque o dia em que entrar o sexto projeto ninguem lembra de
- * trocar o 5 da faixa. Os outros dois sao literais, e cada um diz logo abaixo
- * de onde saiu.
+ * Os dois primeiros numeros sao DERIVADOS da lista de projetos, e junto com
+ * eles as legendas que os explicam. Nao e preciosismo: numero escrito a mao e
+ * a maneira classica de o site envelhecer mentindo, porque no dia em que
+ * entrar o sexto projeto ninguem lembra de trocar o 5 da faixa, e legenda
+ * escrita a mao ao lado de numero derivado envelhece igual, so que mais
+ * devagar e sem ninguem notar. Os outros dois numeros sao literais, e cada um
+ * diz logo abaixo de onde saiu.
  *
- * Uma palavra que esta faixa nao usa: "completos". O plano original dizia "5
- * sistemas completos" e o controlador derrubou, porque o quinto projeto diz de
- * si mesmo que tem cinco das dez fases prontas. Chamar o conjunto de completo
- * seria o arredondamento para cima que este site inteiro existe para evitar.
+ * Duas palavras que esta faixa nao usa: "completos" e "construidos". O plano
+ * original dizia "5 sistemas completos" e o controlador derrubou, porque o
+ * quinto projeto diz de si mesmo que esta "ainda em construcao e nao
+ * publicado", com cinco das dez fases prontas. "Construidos" cai no mesmo
+ * buraco pelo lado oposto: a faixa diria construido e o bloco, duas rolagens
+ * abaixo, diria em construcao. O rotulo e "Sistemas", e o resto quem conta e
+ * a legenda, que deriva.
  */
+
+/**
+ * Numero por extenso, que e como se escreve quantidade pequena em texto.
+ * Acima de cinco cai no algarismo, que e feio mas nao e erro, e so acontece
+ * se a lista de projetos crescer bastante.
+ */
+const EXTENSO = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco'];
+
+function extenso(n: number): string {
+  return EXTENSO[n] ?? String(n);
+}
+
+/**
+ * Como cada situacao aparece na legenda da faixa, no singular e no plural.
+ *
+ * Nao e o rotulo da situacao: aquele mora em `ROTULO`, e e o que o bloco do
+ * projeto escreve por extenso ("Entregue, aguardando implantação"). Aqui cabe
+ * so um pedaco de frase, e por isso existe esta forma curta. Sendo um `Record`
+ * de `Situacao`, o dia em que nascer uma quarta situacao o TypeScript cobra a
+ * forma curta dela aqui, em vez de deixar a legenda esquecer uma fatia.
+ */
+const FORMA_CURTA: Record<Situacao, [singular: string, plural: string]> = {
+  rodando: ['no ar', 'no ar'],
+  entregue: ['entregue', 'entregues'],
+  proprio: ['sem cliente', 'sem cliente'],
+};
+
+/** "Dois no ar", "um entregue": a fatia de cada situacao, sem as vazias. */
+function reparticao(projetos: readonly Projeto[]): string[] {
+  return (Object.keys(FORMA_CURTA) as Situacao[]).flatMap((situacao) => {
+    const quantos = projetos.filter((p) => p.situacao === situacao).length;
+    if (quantos === 0) return [];
+    const [singular, plural] = FORMA_CURTA[situacao];
+    return [`${extenso(quantos)} ${quantos === 1 ? singular : plural}`];
+  });
+}
+
+/**
+ * O ramo de cada empresa atendida, sem repetir.
+ *
+ * Sai do `setor` do projeto, cortado na primeira virgula porque o setor traz a
+ * cidade junto ("Clínica, Paulistana PI") e cidade de cliente nao entra na
+ * faixa. Projeto sem empresa fica de fora: a legenda explica o numero de
+ * empresas, e jogo nao e empresa.
+ */
+function ramos(projetos: readonly Projeto[]): string[] {
+  const achados = projetos
+    .filter((p) => p.empresa !== null)
+    .map((p) => p.setor.split(',')[0].trim().toLowerCase());
+  return Array.from(new Set(achados));
+}
+
+/** Junta pedacos numa enumeracao em portugues, com "e" antes do ultimo. */
+function emLista(pedacos: string[]): string {
+  const frase =
+    pedacos.length < 2
+      ? (pedacos[0] ?? '')
+      : `${pedacos.slice(0, -1).join(', ')} e ${pedacos[pedacos.length - 1]}`;
+  return frase.charAt(0).toUpperCase() + frase.slice(1);
+}
 
 type Numero = {
   /** O numero em si, grande. */
@@ -33,6 +98,14 @@ type Numero = {
 };
 
 /**
+ * Os quatro numeros da faixa, derivados da lista que a funcao RECEBE.
+ *
+ * Receber os projetos por parametro, em vez de ler o `PROJETOS` por import, e
+ * o que torna a derivacao demonstravel: com o import fechado dentro, um valor
+ * escrito a mao passaria em qualquer teste, porque o teste so poderia comparar
+ * o 5 da tela com o 5 da lista de verdade. Com a lista entrando pela porta, o
+ * teste passa outra lista e cobra outro numero, e ai prova o que promete.
+ *
  * De onde saem os dois numeros literais.
  *
  * "+100 mil linhas": e um PISO, arredondado para baixo, e por isso leva o
@@ -61,17 +134,17 @@ type Numero = {
  * frase que a secao de historia carrega em `historia.ts`, e esta aqui porque
  * um zero bem colocado diz isso mais rapido que um paragrafo.
  */
-function numeros(): Numero[] {
+export function numerosDa(projetos: readonly Projeto[]): Numero[] {
   return [
     {
-      valor: String(empresasAtendidas(PROJETOS)),
+      valor: String(empresasAtendidas(projetos)),
       rotulo: 'Empresas atendidas',
-      detalhe: 'Uma transportadora, uma barbearia e uma clínica de imagem.',
+      detalhe: `${emLista(ramos(projetos))}.`,
     },
     {
-      valor: String(totalSistemas(PROJETOS)),
-      rotulo: 'Sistemas construídos',
-      detalhe: 'Um no ar numa empresa, dois entregues e dois sem cliente.',
+      valor: String(totalSistemas(projetos)),
+      rotulo: 'Sistemas',
+      detalhe: `${emLista(reparticao(projetos))}.`,
     },
     {
       valor: '+100',
@@ -99,7 +172,7 @@ export function FaixaNumeros() {
         <div aria-hidden="true" className="fio mt-3 w-10 bg-apagado" />
 
         <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:mt-14 sm:grid-cols-4 sm:gap-x-10">
-          {numeros().map(({ valor, sufixo, rotulo, detalhe }) => (
+          {numerosDa(PROJETOS).map(({ valor, sufixo, rotulo, detalhe }) => (
             <li key={rotulo}>
               <p className="numero">
                 {valor}

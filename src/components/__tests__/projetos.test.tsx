@@ -2,10 +2,10 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { BlocoProjeto } from '@/components/BlocoProjeto';
-import { FaixaNumeros } from '@/components/FaixaNumeros';
+import { FaixaNumeros, numerosDa } from '@/components/FaixaNumeros';
 import { ListaProjetos } from '@/components/ListaProjetos';
 import { PROJETOS } from '@/conteudo/projetos';
-import { ROTULO, empresasAtendidas, totalSistemas, type Situacao } from '@/lib/projeto';
+import { ROTULO, type Projeto, type Situacao } from '@/lib/projeto';
 
 /**
  * A faixa de numeros e os cinco blocos de projeto, que sao a prova do site.
@@ -21,13 +21,76 @@ function quantosEm(situacao: Situacao): number {
   return PROJETOS.filter((p) => p.situacao === situacao).length;
 }
 
+/** Um projeto de mentira, com o minimo que o tipo exige, para testar a conta. */
+function projetoFalso(n: number, situacao: Situacao, empresa: string | null, setor: string): Projeto {
+  return {
+    slug: `falso-${n}`,
+    ordem: n,
+    titulo: `Projeto falso ${n}`,
+    empresa,
+    setor,
+    situacao,
+    desde: 'janeiro de 2026',
+    resumo: 'Resumo de mentira, que nenhum teste deste arquivo le.',
+    caso: ['Parágrafo de mentira.'],
+    tecnologias: ['TypeScript'],
+    prints: [{ arquivo: `/projetos/falso-${n}/01.webp`, alt: 'Print de mentira.' }],
+  };
+}
+
+/** O valor que a faixa mostraria para um rotulo, a partir de uma lista qualquer. */
+function valorDe(projetos: readonly Projeto[], rotulo: string): string | undefined {
+  return numerosDa(projetos).find((n) => n.rotulo === rotulo)?.valor;
+}
+
+/** A legenda minuscula embaixo do numero, idem. */
+function detalheDe(projetos: readonly Projeto[], rotulo: string): string | undefined {
+  return numerosDa(projetos).find((n) => n.rotulo === rotulo)?.detalhe;
+}
+
 describe('a faixa de números', () => {
-  it('mostra os números calculados, não escritos à mão', () => {
+  /**
+   * A prova de que os numeros DERIVAM.
+   *
+   * O teste anterior nao provava nada disso: ele comparava o 3 e o 5 da tela
+   * com o 3 e o 5 que as funcoes devolvem para a lista de verdade, e um
+   * componente com '3' escrito a mao passaria nos dois. Enquanto a faixa
+   * fechasse o `PROJETOS` por import, nao havia como distinguir os dois casos.
+   * Por isso a conta virou uma funcao que RECEBE a lista: aqui entra uma lista
+   * diferente, de quatro projetos, e o teste cobra os numeros dessa lista. Um
+   * literal escrito a mao morre neste teste, que e o unico jeito de o nome
+   * dele ser verdade.
+   */
+  it('deriva os números da lista que recebe, em vez de escrevê-los à mão', () => {
+    const quatro = [
+      projetoFalso(1, 'rodando', 'Empresa A', 'Padaria, Brasília DF'),
+      projetoFalso(2, 'entregue', 'Empresa B', 'Gráfica'),
+      projetoFalso(3, 'proprio', null, 'Jogo, Roblox'),
+      projetoFalso(4, 'proprio', null, 'Jogo, Roblox'),
+    ];
+
+    expect(valorDe(quatro, 'Sistemas')).toBe('4');
+    expect(valorDe(quatro, 'Empresas atendidas')).toBe('2');
+    expect(detalheDe(quatro, 'Sistemas')).toBe('Um no ar, um entregue e dois sem cliente.');
+    expect(detalheDe(quatro, 'Empresas atendidas')).toBe('Padaria e gráfica.');
+  });
+
+  it('mostra na tela os números da lista de verdade', () => {
     render(<FaixaNumeros />);
-    expect(empresasAtendidas(PROJETOS)).toBe(3);
-    expect(totalSistemas(PROJETOS)).toBe(5);
-    expect(screen.getByText('3')).toBeInTheDocument();
-    expect(screen.getByText('5')).toBeInTheDocument();
+    expect(screen.getByText(valorDe(PROJETOS, 'Empresas atendidas')!)).toBeInTheDocument();
+    expect(screen.getByText(valorDe(PROJETOS, 'Sistemas')!)).toBeInTheDocument();
+  });
+
+  /**
+   * "Construido" entrou na lista de palavras proibidas junto com "completo", e
+   * pelo mesmo motivo, so que pelo lado oposto: o quinto projeto diz de si
+   * mesmo que esta "ainda em construção e não publicado". A faixa dizendo
+   * construido e o bloco dizendo em construcao, a duas rolagens de distancia,
+   * e a pagina se contradizendo em voz alta.
+   */
+  it('não chama os sistemas de construídos', () => {
+    const { container } = render(<FaixaNumeros />);
+    expect(container.textContent).not.toMatch(/constru[ií]d/i);
   });
 
   /**
