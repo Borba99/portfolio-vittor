@@ -41,6 +41,22 @@ describe('a faixa de números', () => {
     expect(container.textContent).not.toMatch(/complet|finaliza|conclu[ií]d/i);
   });
 
+  /**
+   * O numero de linhas e o unico da faixa que ninguem confere olhando a
+   * pagina, e e o que mais vai ser perguntado numa entrevista. Por isso ele
+   * sai como PISO, com o sinal de mais na frente, e nunca como medida exata:
+   * a contagem de 104.701 linhas que esta no comentario do componente depende
+   * do que se decide contar, e quem recontar incluindo teste e migracao chega
+   * num numero maior, nunca menor. Este teste trava o sinal.
+   */
+  it('publica as linhas de código como piso, com o sinal de mais', () => {
+    const { container } = render(<FaixaNumeros />);
+    const linhas = Array.from(container.querySelectorAll('li')).find((li) =>
+      /linhas de código/i.test(li.textContent ?? ''),
+    );
+    expect(linhas?.querySelector('.numero')?.textContent?.trim()).toMatch(/^\+\d+ mil$/);
+  });
+
   it('não escreve travessão em lugar nenhum', () => {
     const { container } = render(<FaixaNumeros />);
     expect(container.textContent).not.toMatch(/[—–]/);

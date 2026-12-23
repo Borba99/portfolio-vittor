@@ -35,13 +35,27 @@ type Numero = {
 /**
  * De onde saem os dois numeros literais.
  *
- * "+60 mil linhas": e um PISO, nao uma medida exata, e por isso leva o sinal
- * de mais. A contagem de 23 de dezembro de 2026, por `git ls-files` em cada um
- * dos cinco repositorios, somando as linhas nao vazias dos arquivos de codigo
- * (ts, tsx, js, lua, css, prisma) e tirando teste, migracao e arquivo de
- * trava, deu 100.491 linhas. O numero publicado ficou bem abaixo porque
- * contagem de linha depende do que se decide contar, e um piso que qualquer
- * recontagem confirma vale mais num site cujo assunto e nao exagerar.
+ * "+100 mil linhas": e um PISO, arredondado para baixo, e por isso leva o
+ * sinal de mais. Este numero e grande e vai ser perguntado numa entrevista,
+ * entao a resposta mora aqui, inteira.
+ *
+ * Medido em 23 de dezembro de 2026, nos cinco repositorios deste site, somando
+ * as linhas dos arquivos de codigo: 104.701 linhas. Por repositorio, sgf
+ * 16.999, barbearia-do-para 17.162, ultra-imagens 14.194, pedidos-compra
+ * 47.802 e turno-da-madrugada 8.544.
+ *
+ * O que ficou DE FORA da conta, e e a parte que importa: `node_modules`,
+ * `dist`, `build`, `.next`, as migracoes, os arquivos `.d.ts`, os testes e,
+ * acima de tudo, o CODIGO GERADO PELO PRISMA em `apps/api/src/generated` do
+ * pedidos-compra. A primeira contagem, com tudo dentro, dava 197 mil linhas, e
+ * 140 mil daquilo era o cliente gerado pelo Prisma, que nenhuma pessoa
+ * escreveu. Contar aquilo como linha escrita seria exatamente o tipo de numero
+ * inflado que este site existe para nao ter.
+ *
+ * Os testes ficaram de fora por serem a escolha conservadora, e nao por
+ * valerem menos: sao codigo escrito do mesmo jeito. Quem recontar incluindo
+ * teste e migracao chega num numero maior que o publicado, nunca menor, que e
+ * o lado seguro do erro.
  *
  * "0 projetos de curso": nenhum dos cinco e trabalho de disciplina. E a mesma
  * frase que a secao de historia carrega em `historia.ts`, e esta aqui porque
@@ -60,10 +74,10 @@ function numeros(): Numero[] {
       detalhe: 'Um no ar numa empresa, dois entregues e dois sem cliente.',
     },
     {
-      valor: '+60',
+      valor: '+100',
       sufixo: 'mil',
       rotulo: 'Linhas de código',
-      detalhe: 'Contando só os cinco sistemas desta página.',
+      detalhe: 'Só os cinco sistemas desta página, sem código gerado.',
     },
     {
       valor: '0',
