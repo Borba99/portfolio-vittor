@@ -116,6 +116,25 @@ function carimboValido(conferidoEm: string): boolean {
   return data.getTime() <= Date.now();
 }
 
+/** Os cinco campos de contato de VITTOR. Lista explícita, não "o que não é string". */
+const CAMPOS_DE_CONTATO = ['whatsapp', 'email', 'linkedin', 'github', 'curriculo'] as const;
+
+/**
+ * Confere a forma em runtime, sem confiar no tipo estático. É de propósito:
+ * o tsc barra `email: 'texto solto'` na hora (ver `vittor.ts`), mas esse
+ * teste existe justamente para o caso de alguém burlar o tipo com `as any` e
+ * publicar mesmo assim. Sem essa checagem em runtime, bastaria o `as any`
+ * para o carimbo sumir e nenhum alarme tocar.
+ */
+function temFormaDeContato(valor: unknown): valor is { valor: string; conferidoEm: string } {
+  return (
+    valor !== null &&
+    typeof valor === 'object' &&
+    typeof (valor as Record<string, unknown>).valor === 'string' &&
+    typeof (valor as Record<string, unknown>).conferidoEm === 'string'
+  );
+}
+
 describe('links do site', () => {
   it('todo link é https e não aponta para repositório privado nem login', () => {
     for (const url of linksDeTodoOSite()) {
@@ -138,10 +157,19 @@ describe('links do site', () => {
    * todo campo de contato não nulo precisa de um carimbo de conferência
    * válido e não futuro. Sem carimbo, reprova, não importa quão plausível o
    * valor pareça.
+   *
+   * A varredura é pela LISTA de campos de contato, não por "o que não é
+   * string": se algum deles for escrito como string solta (por engano, ou
+   * por um `as any` que burla o tipo), ele continua entrando no laço, e
+   * `temFormaDeContato` reprova por não ter `{ valor, conferidoEm }`, em vez
+   * de ser pulado como se fosse um campo de texto comum.
    */
   it('todo contato não nulo tem carimbo de conferência válido e não futuro', () => {
-    for (const [campo, valor] of Object.entries(VITTOR)) {
-      if (valor === null || typeof valor === 'string') continue;
+    for (const campo of CAMPOS_DE_CONTATO) {
+      const valor: unknown = VITTOR[campo];
+      if (valor === null) continue;
+      expect(temFormaDeContato(valor), `${campo} não tem a forma { valor, conferidoEm }`).toBe(true);
+      if (!temFormaDeContato(valor)) continue;
       expect(valor.conferidoEm, `${campo} sem carimbo de conferência`).toBeTruthy();
       expect(carimboValido(valor.conferidoEm), `${campo} com carimbo inválido ou no futuro`).toBe(true);
     }

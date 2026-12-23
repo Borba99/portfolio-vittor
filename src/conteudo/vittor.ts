@@ -27,7 +27,26 @@
 
 type Contato = { valor: string; conferidoEm: string } | null;
 
-export const VITTOR = {
+/**
+ * Anotação explícita, de propósito: sem ela, `whatsapp: null` (e os outros
+ * quatro campos de contato) tipa só aquele literal `null`, e nada impede uma
+ * edição futura de trocar o campo inteiro por uma string solta sem o tsc
+ * reclamar. Com `VITTOR: Vittor`, os cinco campos de contato ficam presos ao
+ * tipo `Contato`, e `email: 'vittor.borba@gmail.com'` vira erro de
+ * compilação na hora, que é onde esse erro deve morrer.
+ */
+type Vittor = {
+  nome: string;
+  papel: string;
+  credencial: string;
+  whatsapp: Contato;
+  email: Contato;
+  linkedin: Contato;
+  github: Contato;
+  curriculo: Contato;
+};
+
+export const VITTOR: Vittor = {
   nome: 'Vittor Borba',
   papel: 'Desenvolvedor júnior',
   credencial: 'Cursando Engenharia de Software na Católica (UCB)',
@@ -38,12 +57,12 @@ export const VITTOR = {
    * `5555...` e o botão aponta para um número que não existe. Ainda não
    * entregue.
    */
-  whatsapp: null as Contato,
-  email: null as Contato,
-  linkedin: null as Contato,
-  github: null as Contato,
+  whatsapp: null,
+  email: null,
+  linkedin: null,
+  github: null,
   /** `valor` é o link do PDF do currículo, hospedado fora deste repositório. */
-  curriculo: null as Contato,
+  curriculo: null,
 };
 
 /**
