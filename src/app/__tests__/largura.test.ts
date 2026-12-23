@@ -37,7 +37,13 @@ function regraDe(seletor: string): string {
  * seja, ja encolhe junto com o numero, e exigir `clamp` ali seria exigir a
  * conta duas vezes.
  */
-const CLASSES_FLUIDAS = ['.display', '.titulo-secao', '.titulo-projeto', '.numero'];
+const CLASSES_FLUIDAS = [
+  '.display',
+  '.titulo-secao',
+  '.titulo-projeto',
+  '.numero',
+  '.frase-historia',
+];
 
 describe('largura', () => {
   it.each(CLASSES_FLUIDAS)('o tamanho de %s e fluido, nunca fixo', (classe) => {
