@@ -54,9 +54,16 @@ export function BarraTopo() {
                   href={href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  /* O -my-2.5 cancela o respiro da faixa, para o alvo de toque
-                     ter os 44 pixels sem engordar a tira preta. */
-                  className="rotulo -my-2.5 inline-flex min-h-11 items-center text-apagado transition-colors hover:text-papel focus-visible:text-papel"
+                  /* Duas coisas nao obvias aqui.
+                     O -my-2.5 cancela o respiro da faixa, para o alvo de toque
+                     ter os 44 pixels sem engordar a tira preta.
+                     O focus-visible:outline-papel troca a cor do anel de foco.
+                     O :focus-visible do globals.css desenha o contorno na cor
+                     tinta, que e exatamente a cor desta faixa: sem essa troca,
+                     o anel seria preto sobre preto, e quem navega por teclado
+                     perderia o link de vista no dia em que a Tarefa 10
+                     preencher o github ou o linkedin. */
+                  className="rotulo -my-2.5 inline-flex min-h-11 items-center text-apagado transition-colors hover:text-papel focus-visible:text-papel focus-visible:outline-papel"
                 >
                   {nome}
                 </a>
@@ -71,14 +78,14 @@ export function BarraTopo() {
           aria-label="Seções do site"
           className="limite grid grid-cols-1 justify-items-center gap-y-1 py-2 sm:grid-cols-3 sm:items-center sm:py-4"
         >
-          <a
-            href="#topo"
-            className="order-1 inline-flex min-h-11 items-center font-display text-xl font-extrabold tracking-[-0.03em] uppercase sm:order-2 sm:text-3xl"
-          >
-            {VITTOR.nome.split(' ')[0]}
-          </a>
-
-          <ul className="order-2 flex flex-wrap justify-center gap-x-7 sm:order-1 sm:justify-self-start">
+          {/* A ordem aqui e a ordem visual do desktop, da esquerda para a
+              direita: secoes, marca, WhatsApp. Nao existe nenhum `order` de
+              CSS reordenando nada, de proposito. Com `order` a marca central
+              vinha antes no DOM e quem navega por teclado tabulava para ela
+              antes dos links que aparecem a esquerda dela, o que contraria a
+              WCAG 2.4.3 e a 1.3.2. No celular a grade tem uma coluna so e
+              empilha nessa mesma ordem, entao as duas larguras leem igual. */}
+          <ul className="flex flex-wrap justify-center gap-x-7 sm:justify-self-start">
             {SECOES.map(({ nome, ancora }) => (
               <li key={ancora}>
                 <a
@@ -91,12 +98,19 @@ export function BarraTopo() {
             ))}
           </ul>
 
+          <a
+            href="#topo"
+            className="inline-flex min-h-11 items-center font-display text-xl font-extrabold tracking-[-0.03em] uppercase sm:text-3xl"
+          >
+            {VITTOR.nome.split(' ')[0]}
+          </a>
+
           {zap !== null && (
             <a
               href={zap}
               target="_blank"
               rel="noreferrer noopener"
-              className="rotulo order-3 inline-flex min-h-11 items-center underline sm:justify-self-end"
+              className="rotulo inline-flex min-h-11 items-center underline sm:justify-self-end"
             >
               WhatsApp
             </a>
