@@ -78,14 +78,35 @@ export function BarraTopo() {
           aria-label="Seções do site"
           className="limite grid grid-cols-1 justify-items-center gap-y-1 py-2 sm:grid-cols-3 sm:items-center sm:py-4"
         >
-          {/* A ordem aqui e a ordem visual do desktop, da esquerda para a
-              direita: secoes, marca, WhatsApp. Nao existe nenhum `order` de
-              CSS reordenando nada, de proposito. Com `order` a marca central
-              vinha antes no DOM e quem navega por teclado tabulava para ela
-              antes dos links que aparecem a esquerda dela, o que contraria a
-              WCAG 2.4.3 e a 1.3.2. No celular a grade tem uma coluna so e
-              empilha nessa mesma ordem, entao as duas larguras leem igual. */}
-          <ul className="flex flex-wrap justify-center gap-x-7 sm:justify-self-start">
+          {/* A ordem do DOM e marca, secoes, WhatsApp, e ela nao e remendada
+              por `order` em lugar nenhum: quem coloca cada peca no desktop e
+              a propria grade, por `col-start` explicito. A diferenca importa.
+              Com `order`, o navegador pinta numa ordem e tabula noutra, e a
+              correcao some de vista. Com colocacao em grade, a unica coisa
+              que muda entre as larguras e a GRADE, e a ordem do documento
+              continua sendo a ordem de leitura declarada.
+
+              No celular, uma coluna so: a marca vem primeiro, como a primeira
+              coisa que se ve, e os links logo abaixo, na ordem natural do
+              documento. Ali o casamento e perfeito.
+
+              A partir do sm, tres colunas na mesma linha: secoes na primeira,
+              marca na do meio, WhatsApp na terceira. Sobra um descasamento
+              conhecido, o teclado chega na marca central antes dos links da
+              esquerda. Esta aceito por decisao registrada do controlador: a
+              marca centrada entre navegacao e contato e o padrao da propria
+              referencia de design, a sequencia que o teclado percorre (nome,
+              secoes, contato) faz sentido sozinha, e a maior parte das visitas
+              chega por link de WhatsApp, ou seja, pelo celular, onde a ordem
+              fica certa. */}
+          <a
+            href="#topo"
+            className="inline-flex min-h-11 items-center font-display text-xl font-extrabold tracking-[-0.03em] uppercase sm:col-start-2 sm:row-start-1 sm:text-3xl"
+          >
+            {VITTOR.nome.split(' ')[0]}
+          </a>
+
+          <ul className="flex flex-wrap justify-center gap-x-7 sm:col-start-1 sm:row-start-1 sm:justify-self-start">
             {SECOES.map(({ nome, ancora }) => (
               <li key={ancora}>
                 <a
@@ -98,19 +119,12 @@ export function BarraTopo() {
             ))}
           </ul>
 
-          <a
-            href="#topo"
-            className="inline-flex min-h-11 items-center font-display text-xl font-extrabold tracking-[-0.03em] uppercase sm:text-3xl"
-          >
-            {VITTOR.nome.split(' ')[0]}
-          </a>
-
           {zap !== null && (
             <a
               href={zap}
               target="_blank"
               rel="noreferrer noopener"
-              className="rotulo inline-flex min-h-11 items-center underline sm:justify-self-end"
+              className="rotulo inline-flex min-h-11 items-center underline sm:col-start-3 sm:row-start-1 sm:justify-self-end"
             >
               WhatsApp
             </a>

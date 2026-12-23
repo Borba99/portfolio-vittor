@@ -34,15 +34,28 @@ it('a pagina tem um main envolvendo o conteudo, fora do header', () => {
 });
 
 /**
- * A ordem do DOM e a ordem em que o teclado tabula. Ela precisa ser a mesma
- * ordem que o olho le, da esquerda para a direita no desktop: secoes, marca,
- * e o WhatsApp na ponta quando existir. Antes isto era remendado com `order`
- * no CSS, e a marca central vinha antes dos links que aparecem a esquerda
- * dela, contra a WCAG 2.4.3 e a 1.3.2.
+ * A ordem do DOM, que e a ordem em que o teclado tabula: marca, secoes, e o
+ * WhatsApp na ponta quando existir.
+ *
+ * NAO "conserte" esta ordem. Ela e decisao registrada do controlador, tomada
+ * com o descasamento do desktop em cima da mesa. No celular, de onde vem a
+ * maior parte das visitas porque o site se espalha por link de WhatsApp, a
+ * marca e a primeira coisa visivel e a ordem bate exatamente com o que se ve.
+ * No desktop a marca fica centrada entre a navegacao e o contato, que e o
+ * padrao da propria referencia de design, e ali o teclado passa por ela antes
+ * dos links da esquerda. Esse incomodo foi pesado e aceito: a sequencia nome,
+ * secoes, contato faz sentido sozinha para quem navega por teclado.
+ *
+ * O que nao pode voltar e o `order` do CSS. Quem precisar mexer no arranjo
+ * usa colocacao em grade (`col-start`), para a ordem do documento continuar
+ * sendo a ordem de leitura declarada, e nao uma coisa que o CSS desmente.
  */
-it('a navegacao tabula na mesma ordem em que aparece na tela', () => {
+it('a navegacao tabula na ordem declarada: marca, secoes, contato', () => {
   render(<BarraTopo />);
   const navegacao = screen.getByRole('navigation', { name: /seções do site/i });
   const textos = Array.from(navegacao.querySelectorAll('a')).map((a) => a.textContent);
-  expect(textos).toEqual(['Projetos', 'História', 'Contato', 'Vittor']);
+  expect(textos).toEqual(['Vittor', 'Projetos', 'História', 'Contato']);
+  expect(navegacao.innerHTML, 'o arranjo voltou a usar order do CSS').not.toMatch(
+    /class="[^"]*\border-\d/,
+  );
 });
