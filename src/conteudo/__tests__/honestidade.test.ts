@@ -11,9 +11,24 @@ import { PROJETOS } from '@/conteudo/projetos';
  * que as mentiras mais faceis de escrever no automatico fiquem vermelhas.
  */
 
-/** Textos que o visitante le em cada projeto. */
+/**
+ * Todo texto que o visitante le em cada projeto.
+ *
+ * Inclui o `alt` dos prints, o setor, a empresa e as tecnologias de proposito:
+ * as regras deste arquivo valem para o conteudo inteiro, e varrer so `titulo`,
+ * `resumo` e `caso` deixava passar justamente o `alt`, que e o campo que a
+ * Tarefa 9 vai mexer.
+ */
 function textosDe(p: (typeof PROJETOS)[number]): string[] {
-  return [p.titulo, p.resumo, ...p.caso, ...p.prints.map((f) => f.alt)];
+  return [
+    p.titulo,
+    p.resumo,
+    ...p.caso,
+    ...p.prints.map((f) => f.alt),
+    p.setor,
+    p.empresa ?? '',
+    ...p.tecnologias,
+  ];
 }
 
 describe('honestidade do conteúdo', () => {
@@ -39,7 +54,7 @@ describe('honestidade do conteúdo', () => {
       /\bclientes reais usam\b/i,
     ];
     for (const p of PROJETOS.filter((x) => x.situacao !== 'rodando')) {
-      for (const texto of [p.resumo, ...p.caso]) {
+      for (const texto of textosDe(p)) {
         for (const proibida of PROIBIDAS) expect(texto).not.toMatch(proibida);
       }
     }
@@ -47,7 +62,7 @@ describe('honestidade do conteúdo', () => {
 
   it('nenhum travessão no conteúdo', () => {
     for (const p of PROJETOS) {
-      for (const texto of [p.titulo, p.resumo, ...p.caso]) expect(texto).not.toMatch(/[—–]/);
+      for (const texto of textosDe(p)) expect(texto).not.toMatch(/[—–]/);
     }
   });
 
