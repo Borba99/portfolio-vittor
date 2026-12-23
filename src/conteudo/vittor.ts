@@ -17,8 +17,11 @@ export const VITTOR = {
   papel: 'Desenvolvedor júnior',
   credencial: 'Cursando Engenharia de Software na Católica (UCB)',
   /**
-   * Número do WhatsApp sem o `55`, no formato que `linkWhatsApp` espera.
-   * Ainda não entregue.
+   * Número do WhatsApp SEM o código do país: só DDD mais número, 10 ou 11
+   * dígitos (ex.: `61985300014`, igual ao do site da barbearia). `55` fica
+   * fixo dentro de `linkWhatsApp`, então não repita o `55` aqui, senão o link
+   * sai `5555...` e o botão aponta para um número que não existe. Ainda não
+   * entregue.
    */
   whatsapp: null as string | null,
   email: null as string | null,

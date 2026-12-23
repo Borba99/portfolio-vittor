@@ -28,6 +28,8 @@ export const LINHA_DO_TEMPO: { ano: string; o_que: string }[] = [
   { ano: 'Maio de 2026', o_que: 'Primeiro trabalho pago: o SGF, para a transportadora A3.' },
   { ano: 'Setembro de 2026', o_que: 'Pedidos de Compra, projeto próprio.' },
   { ano: 'Novembro de 2026', o_que: 'Sistema da Barbearia do Pará, entregue.' },
-  { ano: 'Dezembro de 2026', o_que: 'Sistema da clínica Ultra Imagens, entregue.' },
-  { ano: 'Dezembro de 2026', o_que: 'Turno da Madrugada, jogo em construção.' },
+  {
+    ano: 'Dezembro de 2026',
+    o_que: 'Sistema da clínica Ultra Imagens, entregue, e Turno da Madrugada, jogo em construção.',
+  },
 ];

@@ -55,6 +55,6 @@ describe('links do site', () => {
   });
 
   it('contato ausente vira null, nunca texto inventado', () => {
-    expect(VITTOR.whatsapp === null || /^\d{12,13}$/.test(VITTOR.whatsapp)).toBe(true);
+    expect(VITTOR.whatsapp === null || /^\d{10,11}$/.test(VITTOR.whatsapp)).toBe(true);
   });
 });
