@@ -104,4 +104,40 @@
     border: none;
     background-color: var(--color-fio);
   }
+
+  /* A caixa que segura toda secao: a mesma margem lateral do comeco ao fim da
+     pagina, e um teto de largura para a linha nao virar uma regua no monitor
+     grande. A margem cresce junto com a tela, de 1.25rem no celular ate 4rem
+     no desktop, que e o ar largo da referencia. So max-width: um min-width
+     aqui seria a origem exata da rolagem horizontal que o largura.test.ts
+     proibe. */
+  .limite {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+
+  /* O bloco solido de tinta, o botao principal. So a caixa e a cor moram
+     aqui: a tipografia vem da classe .rotulo, usada junto, para nao existirem
+     dois lugares definindo o mesmo tamanho de letra. A altura minima de
+     2.75rem e o alvo de toque de 44 pixels. O text-indent devolve ao texto o
+     espaco que o letter-spacing de 0.2em sobra depois da ultima letra, senao
+     ele assenta visivelmente a esquerda dentro do bloco. */
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding-inline: 1.75rem;
+    background-color: var(--color-tinta);
+    color: var(--color-papel);
+    text-indent: 0.2em;
+    text-decoration: none;
+    transition: opacity 150ms ease;
+  }
+
+  .botao:hover {
+    opacity: 0.8;
+  }
 }

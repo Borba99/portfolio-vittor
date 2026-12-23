@@ -1,9 +1,11 @@
+import { BarraTopo } from '@/components/BarraTopo';
+import { Capa } from '@/components/Capa';
+
 export default function Pagina() {
   return (
-    <h1>
-      SOFTWARE QUE RODA{' '}
-      <br />
-      em empresa DE VERDADE.
-    </h1>
+    <>
+      <BarraTopo />
+      <Capa />
+    </>
   );
 }
