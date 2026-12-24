@@ -210,15 +210,15 @@ export const PROJETOS: readonly Projeto[] = [
     prints: [
       {
         arquivo: '/projetos/pedidos-compra/01.webp',
-        alt: 'Dashboard do Pedidos de Compra, com os cartões de indicadores e os gráficos do período.',
+        alt: 'Dashboard do Pedidos de Compra, com os cartões de indicadores do período e os gráficos de comprado contra faturado.',
       },
       {
         arquivo: '/projetos/pedidos-compra/02.webp',
-        alt: 'Tela de conferência da nota fiscal, com o confronto item a item contra a ordem de compra.',
+        alt: 'Tela de conferência da nota fiscal, com a assinatura conferida e o confronto item a item contra a ordem de compra.',
       },
       {
         arquivo: '/projetos/pedidos-compra/03.webp',
-        alt: 'Calendário da logística, com as entregas previstas e os feriados marcados ao fundo.',
+        alt: 'Tela de backorder, com o saldo comprado e ainda não faturado de cada item, o valor e o prazo de cada previsão.',
       },
     ],
   },
