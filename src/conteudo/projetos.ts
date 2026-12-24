@@ -160,15 +160,15 @@ export const PROJETOS: readonly Projeto[] = [
     prints: [
       {
         arquivo: '/projetos/ultra-imagens/01.webp',
-        alt: 'Tela de abrir guia da Ultra Imagens, com os procedimentos e as duas formas de pagamento.',
+        alt: 'Tela de abrir guia da Ultra Imagens, com dois procedimentos lançados e o pagamento dividido entre dinheiro e Pix.',
       },
       {
         arquivo: '/projetos/ultra-imagens/02.webp',
-        alt: 'A régua de consumo do contrato, com uma barra por item e as faixas dos meses faturados.',
+        alt: 'O contrato inteiro numa tela: cada item por competência, o saldo e a régua de consumo, uma barra por item dividida em faixas mensais.',
       },
       {
         arquivo: '/projetos/ultra-imagens/03.webp',
-        alt: 'Painel inicial da clínica, com os avisos de certidão perto do vencimento.',
+        alt: 'Painel da clínica, com o consumo do contrato, o caixa do mês e os avisos de certidão vencida e a vencer.',
       },
     ],
   },
