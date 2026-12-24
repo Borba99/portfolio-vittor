@@ -1,4 +1,4 @@
-import { VITTOR, linkWhatsApp } from '@/conteudo/vittor';
+import { CONVITE_WHATSAPP, VITTOR, linkWhatsApp } from '@/conteudo/vittor';
 
 /**
  * A capa: a primeira tela, e a unica que um recrutador apressado le inteira.
@@ -19,10 +19,8 @@ import { VITTOR, linkWhatsApp } from '@/conteudo/vittor';
  * bloco de tinta sozinho na esquerda e exatamente o que a referencia faz.
  */
 
-const CONVITE = 'Olá, Vittor. Vi seu site e queria conversar sobre um trabalho.';
-
 export function Capa() {
-  const zap = linkWhatsApp(CONVITE);
+  const zap = linkWhatsApp(CONVITE_WHATSAPP);
 
   return (
     <section className="limite pt-10 pb-16 sm:pt-16 sm:pb-24">

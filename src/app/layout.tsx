@@ -12,9 +12,18 @@ const interTight = Inter_Tight({
   variable: '--fonte-display',
 });
 
+/*
+ * `metadataBase` e a imagem de compartilhamento ficam para a Tarefa 10, que e
+ * quando o endereco final do site existe: sem ele, `openGraph.url` e a imagem
+ * (`og:image`) resolveriam contra um dominio que ainda nao e o de verdade.
+ */
 export const metadata: Metadata = {
   title: 'Vittor Borba, desenvolvedor',
   description: 'Software que já roda em empresa de verdade, feito por Vittor Borba.',
+  openGraph: {
+    title: 'Vittor Borba, desenvolvedor',
+    description: 'Software que já roda em empresa de verdade, feito por Vittor Borba.',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

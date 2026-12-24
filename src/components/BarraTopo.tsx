@@ -1,4 +1,4 @@
-import { VITTOR, linkWhatsApp } from '@/conteudo/vittor';
+import { CONVITE_WHATSAPP, VITTOR, linkWhatsApp } from '@/conteudo/vittor';
 
 /**
  * O topo do site: a faixa preta fina e a navegacao.
@@ -22,8 +22,6 @@ const SECOES = [
   { nome: 'Contato', ancora: '#contato' },
 ] as const;
 
-const CONVITE = 'Olá, Vittor. Vi seu site e queria conversar sobre um trabalho.';
-
 /**
  * Os links externos da faixa preta, ja sem os que ainda nao existem.
  *
@@ -39,7 +37,7 @@ function externos(): { nome: string; href: string }[] {
 
 export function BarraTopo() {
   const links = externos();
-  const zap = linkWhatsApp(CONVITE);
+  const zap = linkWhatsApp(CONVITE_WHATSAPP);
 
   return (
     <header id="topo">

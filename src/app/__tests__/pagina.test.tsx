@@ -50,6 +50,20 @@ it('a pagina tem um main envolvendo o conteudo, fora do header', () => {
  * usa colocacao em grade (`col-start`), para a ordem do documento continuar
  * sendo a ordem de leitura declarada, e nao uma coisa que o CSS desmente.
  */
+/**
+ * A navegacao do topo aponta para tres ancoras (`#projetos`, `#historia`,
+ * `#contato`) mais o destino de "pular para o conteudo" (`#conteudo`). Um
+ * link de navegacao que rola para um id que nao existe no DOM e um link
+ * morto na frente de um recrutador, e nenhum teste ate a Tarefa 7 provava que
+ * os quatro existem ao mesmo tempo, montados na mesma pagina.
+ */
+it('toda ancora que a navegacao usa tem destino de verdade no dom', () => {
+  render(<Page />);
+  for (const id of ['conteudo', 'projetos', 'historia', 'contato']) {
+    expect(document.getElementById(id), `#${id} nao existe na pagina`).not.toBeNull();
+  }
+});
+
 it('a navegacao tabula na ordem declarada: marca, secoes, contato', () => {
   render(<BarraTopo />);
   const navegacao = screen.getByRole('navigation', { name: /seções do site/i });

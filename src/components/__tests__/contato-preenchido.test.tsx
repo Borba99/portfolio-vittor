@@ -30,19 +30,23 @@ const DADOS = vi.hoisted(() => ({
   carimbo: '2026-12-20',
 }));
 
+const EMAIL = 'contato.vittorborba@gmail.com';
+const CURRICULO = 'https://vittorborba.dev/curriculo.pdf';
+
 vi.mock('@/conteudo/vittor', () => {
   const VITTOR = {
     nome: 'Vittor Borba',
     papel: 'Desenvolvedor júnior',
     credencial: 'Cursando Engenharia de Software na Católica (UCB)',
     whatsapp: { valor: DADOS.whatsapp, conferidoEm: DADOS.carimbo },
-    email: { valor: 'contato.vittorborba@gmail.com', conferidoEm: DADOS.carimbo },
+    email: { valor: EMAIL, conferidoEm: DADOS.carimbo },
     linkedin: { valor: DADOS.linkedin, conferidoEm: DADOS.carimbo },
     github: { valor: DADOS.github, conferidoEm: DADOS.carimbo },
-    curriculo: { valor: 'https://vittorborba.dev/curriculo.pdf', conferidoEm: DADOS.carimbo },
+    curriculo: { valor: CURRICULO, conferidoEm: DADOS.carimbo },
   };
   return {
     VITTOR,
+    CONVITE_WHATSAPP: 'Olá, Vittor. Vi seu site e queria conversar sobre um trabalho.',
     linkWhatsApp: (mensagem: string) =>
       VITTOR.whatsapp === null
         ? null
@@ -52,6 +56,7 @@ vi.mock('@/conteudo/vittor', () => {
 
 const { BarraTopo } = await import('@/components/BarraTopo');
 const { Capa } = await import('@/components/Capa');
+const { Contato } = await import('@/components/Contato');
 
 /** O endereco que um recrutador precisa ver ao clicar, com o 55 na frente. */
 const WA_ME = /^https:\/\/wa\.me\/55\d{10,11}\?text=\S+$/;
@@ -128,5 +133,41 @@ describe('a capa com os contatos preenchidos', () => {
       'link',
     );
     expect(botoes.map((b) => b.textContent)).toEqual(['Ver projetos', 'Chamar no WhatsApp']);
+  });
+});
+
+describe('o contato com os cinco campos preenchidos', () => {
+  it('mostra o WhatsApp com link de wa.me', () => {
+    render(<Contato />);
+    const link = screen.getByRole('link', { name: /whatsapp/i });
+    expect(link.getAttribute('href')).toMatch(WA_ME);
+  });
+
+  it('mostra o e-mail como link mailto', () => {
+    render(<Contato />);
+    const link = screen.getByRole('link', { name: /e-mail/i });
+    expect(link).toHaveAttribute('href', `mailto:${EMAIL}`);
+  });
+
+  it('mostra o LinkedIn e o GitHub apontando para o endereço conferido', () => {
+    render(<Contato />);
+    expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute('href', DADOS.linkedin);
+    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', DADOS.github);
+  });
+
+  it('mostra o currículo apontando para o pdf conferido', () => {
+    render(<Contato />);
+    const link = screen.getByRole('link', { name: /currículo/i });
+    expect(link).toHaveAttribute('href', CURRICULO);
+  });
+
+  it('abre os links externos em aba nova, sem vazar a página de origem', () => {
+    render(<Contato />);
+    for (const nome of [/whatsapp/i, /linkedin/i, /github/i, /currículo/i]) {
+      const link = screen.getByRole('link', { name: nome });
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link.getAttribute('rel')).toMatch(/noreferrer/);
+    }
+    expect(screen.getByRole('link', { name: /e-mail/i })).not.toHaveAttribute('target');
   });
 });

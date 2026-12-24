@@ -66,6 +66,16 @@ export const VITTOR: Vittor = {
 };
 
 /**
+ * O convite padrão que abre a conversa no WhatsApp.
+ *
+ * Usado pela barra do topo, pela capa e pelo fechamento de contato. Mora
+ * aqui, e não copiado em cada um dos três componentes, porque três cópias da
+ * mesma frase são a receita clássica de uma delas ficar pra trás no dia em
+ * que o texto mudar.
+ */
+export const CONVITE_WHATSAPP = 'Olá, Vittor. Vi seu site e queria conversar sobre um trabalho.';
+
+/**
  * Link do WhatsApp com a mensagem já escrita, igual ao do site da barbearia.
  *
  * Devolve `null` quando o número ainda não existe, em vez de montar um link
