@@ -75,15 +75,15 @@ export const PROJETOS: readonly Projeto[] = [
     prints: [
       {
         arquivo: '/projetos/sgf/01.webp',
-        alt: 'Painel do SGF com os indicadores do mês e o gráfico de fretes por mês.',
+        alt: 'Painel do SGF com os indicadores do mês, a receita dos últimos seis meses e a lista de fretes recentes.',
       },
       {
         arquivo: '/projetos/sgf/02.webp',
-        alt: 'Lista de fretes do SGF, com os filtros de período, motorista e cliente abertos.',
+        alt: 'Lista de fretes do SGF, com os filtros de período, motorista, placa, cliente, mineradora e status.',
       },
       {
         arquivo: '/projetos/sgf/03.webp',
-        alt: 'Tela de relatórios do SGF, com o ranking por motorista e o gasto por centro de custo.',
+        alt: 'Tela de relatórios do SGF no ano inteiro, com receita, despesa e lucro, o ranking de motoristas por tonelada e a receita por cliente.',
       },
     ],
   },
