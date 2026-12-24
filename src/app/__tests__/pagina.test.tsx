@@ -50,20 +50,6 @@ it('a pagina tem um main envolvendo o conteudo, fora do header', () => {
  * usa colocacao em grade (`col-start`), para a ordem do documento continuar
  * sendo a ordem de leitura declarada, e nao uma coisa que o CSS desmente.
  */
-/**
- * A navegacao do topo aponta para tres ancoras (`#projetos`, `#historia`,
- * `#contato`) mais o destino de "pular para o conteudo" (`#conteudo`). Um
- * link de navegacao que rola para um id que nao existe no DOM e um link
- * morto na frente de um recrutador, e nenhum teste ate a Tarefa 7 provava que
- * os quatro existem ao mesmo tempo, montados na mesma pagina.
- */
-it('toda ancora que a navegacao usa tem destino de verdade no dom', () => {
-  render(<Page />);
-  for (const id of ['conteudo', 'projetos', 'historia', 'contato']) {
-    expect(document.getElementById(id), `#${id} nao existe na pagina`).not.toBeNull();
-  }
-});
-
 it('a navegacao tabula na ordem declarada: marca, secoes, contato', () => {
   render(<BarraTopo />);
   const navegacao = screen.getByRole('navigation', { name: /seções do site/i });
@@ -72,4 +58,37 @@ it('a navegacao tabula na ordem declarada: marca, secoes, contato', () => {
   expect(navegacao.innerHTML, 'o arranjo voltou a usar order do CSS').not.toMatch(
     /class="[^"]*\border-\d/,
   );
+});
+
+/**
+ * Um link de navegacao que rola para um id que nao existe no DOM e um link
+ * morto na frente de um recrutador. A primeira versao deste teste comparava
+ * contra uma lista fixa (`['conteudo', 'projetos', 'historia', 'contato']`)
+ * escrita em paralelo a `SECOES` de `BarraTopo.tsx`: se alguem trocasse a
+ * ancora de uma secao (por exemplo `#historia` por `#nossa-historia`) sem
+ * tocar no `id` correspondente, as duas listas continuavam concordando e o
+ * teste ficava verde com um link morto no ar. Por isso os ids esperados aqui
+ * saem do PROPRIO nav renderizado: le-se o `href` de cada ancora dentro da
+ * navegacao "Seções do site" (a marca, que volta para `#topo`, e as tres
+ * secoes), tira-se o `#`, e so entao confere-se que o destino existe.
+ *
+ * O `<main id="conteudo">` fica de fora dessa derivacao de proposito: nenhuma
+ * ancora do nav aponta para `#conteudo` (e a landmark que da ao leitor de
+ * tela o destino de "pular para o conteudo", nao um link visivel), entao ele
+ * e conferido a parte, lendo o id de verdade do `main` renderizado.
+ */
+it('toda ancora que a navegacao usa tem destino de verdade no dom', () => {
+  render(<Page />);
+
+  expect(screen.getByRole('main').id).toBe('conteudo');
+
+  const navegacao = screen.getByRole('navigation', { name: /seções do site/i });
+  const hrefsInternos = Array.from(navegacao.querySelectorAll('a[href^="#"]')).map(
+    (a) => a.getAttribute('href')!,
+  );
+  expect(hrefsInternos.length).toBeGreaterThan(0);
+  for (const href of hrefsInternos) {
+    const id = href.slice(1);
+    expect(document.getElementById(id), `${href} nao tem destino no dom`).not.toBeNull();
+  }
 });

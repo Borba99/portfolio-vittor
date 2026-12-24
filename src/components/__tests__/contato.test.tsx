@@ -20,6 +20,20 @@ describe('contato, sem nenhum dado conferido', () => {
     }
   });
 
+  /**
+   * A garantia de verdade do estado vazio: com os cinco campos nulos, não
+   * aparece absolutamente nenhum link, nem a fileira (o `<div>` de botões) que
+   * os envolveria. Sem esta asserção, o teste acima nunca falha de verdade
+   * hoje, porque o `if (botao)` nunca entra: um `<button disabled>`, um
+   * `<span>` "em breve" ou uma âncora com `href="#"` e outro nome acessível
+   * passariam batido. Esta é a asserção que morde.
+   */
+  it('não renderiza nenhum link, nem a fileira que os envolveria, enquanto nenhum contato existir', () => {
+    const { container } = render(<Contato />);
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
+    expect(container.querySelector('.flex-wrap')).toBeNull();
+  });
+
   it('o botão de currículo some enquanto o pdf não existe', () => {
     expect(VITTOR.curriculo === null || VITTOR.curriculo.valor.endsWith('.pdf')).toBe(true);
   });
