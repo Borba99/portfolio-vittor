@@ -23,7 +23,7 @@ import { ROTULO, type Projeto } from '@/lib/projeto';
  * 3. O print troca de lado conforme a `ordem`, e a troca e feita por colocacao
  *    em grade (`col-start`), nunca por `order` do CSS. Mesma regra da
  *    navegacao da BarraTopo: a ordem do documento continua sendo a ordem de
- *    leitura, e o texto vem antes da imagem em todos os cinco blocos.
+ *    leitura, e o texto vem antes da imagem em todo bloco que tem imagem.
  *
  * As imagens sao capturas dos sistemas rodando de verdade, todas em 1600 por
  * 1000 e em preto e branco. Projeto sem imagem nenhuma e caso previsto, nao
