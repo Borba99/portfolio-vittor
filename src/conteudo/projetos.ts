@@ -119,15 +119,15 @@ export const PROJETOS: readonly Projeto[] = [
     prints: [
       {
         arquivo: '/projetos/barbearia-do-para/01.webp',
-        alt: 'Página pública da Barbearia do Pará no celular, com a marca e a lista de serviços.',
+        alt: 'Painel do dia no notebook: quanto entrou, quantos cortes, quem faltou e a agenda inteira, horário por horário.',
       },
       {
         arquivo: '/projetos/barbearia-do-para/02.webp',
-        alt: 'Tela de agendar, com serviço, dia e horário escolhidos numa tela só.',
+        alt: 'As três telas do agendamento no celular, lado a lado: o serviço, o dia com os horários livres e a confirmação com nome e telefone.',
       },
       {
         arquivo: '/projetos/barbearia-do-para/03.webp',
-        alt: 'Painel do dia no notebook, com a agenda inteira e os números do fechamento no topo.',
+        alt: 'Fechamento do dia, com o total que entrou, a quebra por forma de pagamento e a lista de quem passou pela cadeira.',
       },
     ],
   },
