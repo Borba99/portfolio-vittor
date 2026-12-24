@@ -42,7 +42,11 @@ export type Projeto = {
   caso: string[];
   /** O que o projeto usa de verdade, lido do `package.json` dele. */
   tecnologias: string[];
-  /** Caminhos em `/projetos/<slug>/NN.webp`. As imagens entram na Tarefa 9. */
+  /**
+   * Caminhos em `/projetos/<slug>/NN.webp`, um por captura do sistema rodando.
+   * Pode vir vazio: projeto sem tela de navegador para fotografar nao ganha
+   * imagem inventada, e o bloco dele vive do texto.
+   */
   prints: { arquivo: string; alt: string }[];
 };
 

@@ -25,31 +25,55 @@ import { ROTULO, type Projeto } from '@/lib/projeto';
  *    navegacao da BarraTopo: a ordem do documento continua sendo a ordem de
  *    leitura, e o texto vem antes da imagem em todos os cinco blocos.
  *
- * As imagens ainda nao existem (entram na Tarefa 9). No lugar de cada uma fica
- * um retangulo do tamanho certo com a descricao dentro: o layout ja e o final,
- * a troca depois e so de pixels, e enquanto isso a pagina diz o que vai estar
- * ali em vez de fingir que nao falta nada.
+ * As imagens sao capturas dos sistemas rodando de verdade, todas em 1600 por
+ * 1000 e em preto e branco. Projeto sem imagem nenhuma e caso previsto, nao
+ * defeito: o Turno da Madrugada nao tem tela de navegador para fotografar, e o
+ * motivo esta escrito no `prints` dele em `projetos.ts`. Quando a lista vem
+ * vazia, o texto ocupa a largura inteira em vez de deixar meia grade em branco,
+ * e nenhum retangulo de "falta a imagem" aparece: bloco sem foto continua sendo
+ * um bloco inteiro.
  */
 
+/**
+ * Um print, no tamanho exato em que foi gravado.
+ *
+ * `width` e `height` sao os do arquivo, e nao enfeite: sem eles o navegador nao
+ * reserva a altura antes de a imagem chegar e a pagina pula quando ela carrega.
+ * A proporcao fica presa em 16 por 10, a mesma de todo arquivo entregue, entao
+ * o `object-cover` nao tem o que cortar e o bloco tem a mesma altura com ou sem
+ * a imagem carregada. `data-print` fica para quem for conferir ou trocar uma
+ * imagem achar o caminho por busca em vez de adivinhar.
+ */
 function Print({ arquivo, alt }: { arquivo: string; alt: string }) {
   return (
-    <div
-      /* A proporcao e a mesma que a Tarefa 9 vai entregar, para a troca nao
-         mexer na altura de nenhum bloco. `data-print` guarda o caminho do
-         arquivo que entra no lugar, para quem for fazer a troca achar por
-         busca em vez de adivinhar. */
+    <img
       data-print={arquivo}
-      className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 border border-fio bg-fio/10 p-5 text-center"
-    >
-      <p className="rotulo text-tinta-suave">Print</p>
-      <p className="max-w-[38ch] text-sm leading-snug text-tinta-suave">{alt}</p>
-    </div>
+      src={arquivo}
+      alt={alt}
+      width={1600}
+      height={1000}
+      loading="lazy"
+      decoding="async"
+      className="aspect-[16/10] w-full border border-fio bg-fio/10 object-cover"
+    />
   );
 }
 
 export function BlocoProjeto({ projeto }: { projeto: Projeto }) {
   const printEsquerda = projeto.ordem % 2 === 1;
   const [principal, ...demais] = projeto.prints;
+
+  /**
+   * Sem imagem nenhuma, a coluna do texto toma as duas colunas da grade. A
+   * alternativa seria deixar metade da linha vazia, e meia grade em branco ao
+   * lado de um bloco lido como "nao tem o que mostrar" diz o contrario do que o
+   * texto diz.
+   */
+  const colunaDoTexto = principal
+    ? printEsquerda
+      ? 'lg:col-start-2'
+      : 'lg:col-start-1'
+    : 'lg:col-span-2 lg:col-start-1';
 
   /** O que fica no canto do rotulo: 01, 02, 03. */
   const numero = String(projeto.ordem).padStart(2, '0');
@@ -69,9 +93,7 @@ export function BlocoProjeto({ projeto }: { projeto: Projeto }) {
             texto dele e espremido. Medido com o caso completo aberto em 360:
             sem o `min-w-0` a coluna virava 442 pixels e a pagina ganhava 123
             de rolagem lateral. Vale para os dois itens da grade. */}
-        <div
-          className={`min-w-0 lg:row-start-1 ${printEsquerda ? 'lg:col-start-2' : 'lg:col-start-1'}`}
-        >
+        <div className={`min-w-0 lg:row-start-1 ${colunaDoTexto}`}>
           <p className="rotulo text-tinta-suave">{numero}</p>
 
           <h3 className="titulo-projeto mt-5 uppercase">{projeto.titulo}</h3>
@@ -131,11 +153,13 @@ export function BlocoProjeto({ projeto }: { projeto: Projeto }) {
           </details>
         </div>
 
-        <figure
-          className={`min-w-0 lg:row-start-1 ${printEsquerda ? 'lg:col-start-1' : 'lg:col-start-2'}`}
-        >
-          <Print arquivo={principal.arquivo} alt={principal.alt} />
-        </figure>
+        {principal && (
+          <figure
+            className={`min-w-0 lg:row-start-1 ${printEsquerda ? 'lg:col-start-1' : 'lg:col-start-2'}`}
+          >
+            <Print arquivo={principal.arquivo} alt={principal.alt} />
+          </figure>
+        )}
       </div>
     </article>
   );

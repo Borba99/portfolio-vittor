@@ -88,13 +88,26 @@ describe('honestidade do conteúdo', () => {
   });
 
   /**
-   * As imagens ainda nao existem (entram na Tarefa 9), mas o caminho e o alt
-   * entram agora: print sem alt e print apontando para a pasta de outro projeto
-   * sao os dois erros que so aparecem depois, com a pagina montada.
+   * Print sem alt e print apontando para a pasta de outro projeto sao os dois
+   * erros que so aparecem depois, com a pagina montada.
+   *
+   * `SEM_PRINT` existe para "nenhuma imagem" ser decisao escrita, e nao
+   * esquecimento. O Turno da Madrugada ficou sem porque nao tem tela de
+   * navegador para fotografar, e o motivo inteiro esta no `prints` dele em
+   * `projetos.ts`. O teste cobra os dois lados: quem esta na lista precisa
+   * estar mesmo vazio, e quem nao esta precisa ter ao menos uma imagem. Assim,
+   * tanto apagar um print por engano quanto dar um print ao jogo sem corrigir o
+   * texto reprovam aqui.
    */
+  const SEM_PRINT = ['turno-da-madrugada'];
+
   it('cada print aponta para a pasta do próprio projeto, com alt escrito', () => {
     for (const p of PROJETOS) {
-      expect(p.prints.length).toBeGreaterThan(0);
+      if (SEM_PRINT.includes(p.slug)) {
+        expect(p.prints.length, `${p.slug} deveria estar sem print`).toBe(0);
+      } else {
+        expect(p.prints.length, `${p.slug} está sem print`).toBeGreaterThan(0);
+      }
       for (const print of p.prints) {
         expect(print.arquivo).toMatch(new RegExp(`^/projetos/${p.slug}/\\d{2}\\.webp$`));
         expect(print.alt.length).toBeGreaterThan(15);

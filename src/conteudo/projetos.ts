@@ -33,8 +33,12 @@
  *    nome de pessoa, documento, telefone, placa e valor vindo de banco de
  *    produção ficam de fora, e o teste de honestidade cobra isso.
  *
- * As imagens de `prints` ainda não existem. Os caminhos ficam declarados aqui e
- * os arquivos entram depois, em `public/projetos/<slug>/`.
+ * As imagens de `prints` são capturas dos sistemas rodando nesta máquina, cada
+ * um contra um banco semeado com dado inventado, e moram em
+ * `public/projetos/<slug>/`. Nenhuma delas foi montada à mão, e nenhuma carrega
+ * nome, telefone, documento, placa, endereço ou valor de cliente de verdade. O
+ * Turno da Madrugada é o único sem imagem: o motivo está escrito no `prints`
+ * dele.
  */
 
 import type { Projeto } from '@/lib/projeto';
@@ -239,19 +243,17 @@ export const PROJETOS: readonly Projeto[] = [
       'O limite honesto está escrito no próprio repositório: o simulador não é um Roblox. Não tem física, renderização, replicação de verdade nem vários clientes reais. O que está verificado por execução é a lógica de decisão; o comportamento de motor continua dependendo de rodar no Studio, e foi o que fiz, percorrendo o posto a pé em 22 de dezembro de 2026, com a saída do Output guardada no repositório. Dessa conferência saíram dois ajustes de luz. Ninguém além de mim jogou, porque o jogo não está publicado.',
     ],
     tecnologias: ['Luau', 'Roblox Studio', 'Rojo 7.8.1', 'Lune 0.11.2'],
-    prints: [
-      {
-        arquivo: '/projetos/turno-da-madrugada/01.webp',
-        alt: 'O posto de gasolina visto da pista no Roblox Studio, com a iluminação de madrugada.',
-      },
-      {
-        arquivo: '/projetos/turno-da-madrugada/02.webp',
-        alt: 'O interior da loja do posto, com o balcão do caixa e o corredor para o depósito.',
-      },
-      {
-        arquivo: '/projetos/turno-da-madrugada/03.webp',
-        alt: 'Saída do Output do Studio, com o boot do servidor e o handshake do cliente aceito.',
-      },
-    ],
+    /**
+     * Sem print, de propósito.
+     *
+     * O jogo não tem tela de navegador: a única imagem possível é a janela do
+     * Roblox Studio, e capturá-la depende de trazer o Studio para a frente da
+     * tela e fotografar a área de trabalho. Tentado três vezes na Tarefa 9: o
+     * Studio abriu e carregou o lugar, mas a captura da janela saiu em branco
+     * nas três, porque o visor dele desenha fora do que a captura de tela
+     * alcança. O bloco vive do texto, que é o que existe de verdade, em vez de
+     * receber uma imagem montada à mão.
+     */
+    prints: [],
   },
 ];
