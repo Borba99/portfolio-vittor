@@ -15,32 +15,28 @@ const interTight = Inter_Tight({
 });
 
 /*
- * `metadataBase` continua ausente de proposito. Ele serve para resolver, contra
- * um endereco absoluto, qualquer URL relativa de metadado (`openGraph.url`, a
- * imagem de compartilhamento quando ela existir), e esse endereco so nasce no
- * dia em que o site for publicado de verdade. A Tarefa 10 chegou, mas sem o
- * deploy: o controlador separou o preparo do conteudo da publicacao em si, que
- * depende da conta Vercel do proprio Vittor. Inventar um dominio aqui (um
- * `vercel.app` de teste, um `.com` que ninguem comprou) seria publicar um
- * `openGraph.url` ou uma imagem de compartilhamento apontando para lugar
- * nenhum, o mesmo erro que o `null` dos contatos em `vittor.ts` existe para
- * evitar.
+ * `metadataBase` existe desde 27/12/2026, quando o site foi publicado de fato.
+ * Ele resolve, contra um endereco absoluto, toda URL relativa de metadado, e a
+ * que importa aqui e a imagem de compartilhamento: sem ele, o cartao que o
+ * WhatsApp e o LinkedIn montam a partir do link sai sem figura.
  *
- * Quando o endereco final existir, quem publicar acrescenta uma linha aqui:
+ * A imagem em si nao e declarada neste objeto. Ela e o arquivo
+ * `src/app/opengraph-image.png`, e o Next o descobre por convencao de nome e
+ * escreve as tags sozinho. Para troca-la, troque o arquivo.
  *
- *   metadataBase: new URL('https://endereco-de-verdade.com'),
- *
- * com o dominio real (o da Vercel ou um dominio proprio). Ate la, a ausencia
- * de `metadataBase` nao produz aviso nenhum no build nem quebra nada em
- * producao, porque nenhum campo abaixo usa URL relativa hoje: nao ha
- * `openGraph.images` nem `openGraph.url` configurados.
+ * Se um dominio proprio entrar no lugar do `vercel.app`, e esta linha que muda.
  */
 export const metadata: Metadata = {
+  metadataBase: new URL('https://portfolio-vittor.vercel.app'),
   title: 'Vittor Borba, desenvolvedor',
   description: 'Software que já roda em empresa de verdade, feito por Vittor Borba.',
   openGraph: {
     title: 'Vittor Borba, desenvolvedor',
     description: 'Software que já roda em empresa de verdade, feito por Vittor Borba.',
+    url: 'https://portfolio-vittor.vercel.app',
+    siteName: 'Vittor Borba',
+    locale: 'pt_BR',
+    type: 'website',
   },
 };
 
