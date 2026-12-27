@@ -13,9 +13,25 @@ const interTight = Inter_Tight({
 });
 
 /*
- * `metadataBase` e a imagem de compartilhamento ficam para a Tarefa 10, que e
- * quando o endereco final do site existe: sem ele, `openGraph.url` e a imagem
- * (`og:image`) resolveriam contra um dominio que ainda nao e o de verdade.
+ * `metadataBase` continua ausente de proposito. Ele serve para resolver, contra
+ * um endereco absoluto, qualquer URL relativa de metadado (`openGraph.url`, a
+ * imagem de compartilhamento quando ela existir), e esse endereco so nasce no
+ * dia em que o site for publicado de verdade. A Tarefa 10 chegou, mas sem o
+ * deploy: o controlador separou o preparo do conteudo da publicacao em si, que
+ * depende da conta Vercel do proprio Vittor. Inventar um dominio aqui (um
+ * `vercel.app` de teste, um `.com` que ninguem comprou) seria publicar um
+ * `openGraph.url` ou uma imagem de compartilhamento apontando para lugar
+ * nenhum, o mesmo erro que o `null` dos contatos em `vittor.ts` existe para
+ * evitar.
+ *
+ * Quando o endereco final existir, quem publicar acrescenta uma linha aqui:
+ *
+ *   metadataBase: new URL('https://endereco-de-verdade.com'),
+ *
+ * com o dominio real (o da Vercel ou um dominio proprio). Ate la, a ausencia
+ * de `metadataBase` nao produz aviso nenhum no build nem quebra nada em
+ * producao, porque nenhum campo abaixo usa URL relativa hoje: nao ha
+ * `openGraph.images` nem `openGraph.url` configurados.
  */
 export const metadata: Metadata = {
   title: 'Vittor Borba, desenvolvedor',
