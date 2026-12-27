@@ -43,7 +43,14 @@
   html {
     color-scheme: light;
     -webkit-text-size-adjust: 100%;
-    scroll-behavior: smooth;
+  }
+
+  /* Rolagem suave so para quem nao pediu menos movimento, mesma guarda que
+     .marca-mais ja usa logo abaixo. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
