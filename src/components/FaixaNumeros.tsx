@@ -173,7 +173,13 @@ export function FaixaNumeros() {
 
         <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:mt-14 sm:grid-cols-4 sm:gap-x-10">
           {numerosDa(PROJETOS).map(({ valor, sufixo, rotulo, detalhe }) => (
-            <li key={rotulo}>
+            // O min-w-0 e o mesmo remendo do BlocoProjeto.tsx, contra o mesmo
+            // defeito: item de grade nasce com min-width: auto. Aqui a folga
+            // medida em 360 era de so 1 pixel, e 1 pixel nao e folga de
+            // verdade: na troca da fonte display pela fonte de reserva
+            // durante o carregamento, a reserva e mais larga e empurra a
+            // pagina para a rolagem horizontal que o largura.test.ts probe.
+            <li key={rotulo} className="min-w-0">
               <p className="numero">
                 {valor}
                 {sufixo !== undefined && <span className="numero-sufixo"> {sufixo}</span>}
