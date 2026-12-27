@@ -215,14 +215,25 @@ export const PROJETOS: readonly Projeto[] = [
       'Playwright',
       'Vitest',
     ],
+    /**
+     * A ordem aqui não é a ordem de captura: o print principal (o primeiro
+     * da lista) é o que mais pesa como prova, e o do dashboard, sozinho,
+     * mostra "Pedidos atendidos 0" e "R$ 1.780,00", o que lê como sistema
+     * vazio bem no lugar que carrega o maior peso visual do bloco. O da nota
+     * fiscal, com assinatura conferida e confronto item a item contra a
+     * ordem de compra, é a prova mais forte do texto ao lado ("o sistema
+     * mais pesado que eu consegui levar até o fim"), então ele lidera. O
+     * `alt` de cada um ficou junto do seu próprio arquivo: a troca foi de
+     * ordem, não de legenda.
+     */
     prints: [
-      {
-        arquivo: '/projetos/pedidos-compra/01.webp',
-        alt: 'Dashboard do Pedidos de Compra, com os cartões de indicadores do período e os gráficos de comprado contra faturado.',
-      },
       {
         arquivo: '/projetos/pedidos-compra/02.webp',
         alt: 'Tela de conferência da nota fiscal, com a assinatura conferida e o confronto item a item contra a ordem de compra.',
+      },
+      {
+        arquivo: '/projetos/pedidos-compra/01.webp',
+        alt: 'Dashboard do Pedidos de Compra, com os cartões de indicadores do período e os gráficos de comprado contra faturado.',
       },
       {
         arquivo: '/projetos/pedidos-compra/03.webp',
