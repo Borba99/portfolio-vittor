@@ -3,11 +3,14 @@ import { ROTULO, type Projeto } from '@/lib/projeto';
 /**
  * Um projeto na pagina, do rotulo ao caso completo.
  *
- * O bloco e a prova do site, e precisa funcionar sem nada clicavel: os cinco
- * repositorios sao privados e o unico sistema no ar tem login, entao um botao
- * "ver codigo" aqui seria um 404 na frente de um recrutador. O que convence e
- * a ordem em que as coisas aparecem: primeiro em que pe o sistema esta, depois
- * o que ele faz, e so entao, para quem quiser, o caso inteiro.
+ * O bloco e a prova do site, e precisa funcionar sem nenhum link para fora:
+ * os cinco repositorios sao privados e o unico sistema no ar tem login, entao
+ * um botao "ver codigo" aqui seria um 404 na frente de um recrutador. O que
+ * convence e a ordem em que as coisas aparecem: primeiro em que pe o sistema
+ * esta, depois o que ele faz, e so entao, para quem quiser, o caso inteiro.
+ * O unico link do bloco e o print abrindo em tamanho real, e ele nao cai
+ * nessa regra: aponta para um arquivo deste mesmo site, servido por ele, e
+ * nao para codigo, repositorio ou sistema externo.
  *
  * Tres decisoes que nao sao de gosto:
  *
@@ -43,19 +46,35 @@ import { ROTULO, type Projeto } from '@/lib/projeto';
  * o `object-cover` nao tem o que cortar e o bloco tem a mesma altura com ou sem
  * a imagem carregada. `data-print` fica para quem for conferir ou trocar uma
  * imagem achar o caminho por busca em vez de adivinhar.
+ *
+ * A imagem fica dentro de um link para o proprio arquivo, com `target="_blank"`.
+ * A captura e de tela de desktop, numa coluna de uns 320 pixels no celular, que
+ * e de onde vem a maior parte da visita porque o link se espalha por WhatsApp:
+ * sem isso o texto do print fica ilegivel justamente para quem mais visita. O
+ * arquivo e servido por este mesmo site, entao abrir ele numa aba nova nao e
+ * link quebrado nem login, e o `aria-label` diz o que o link faz, em vez de
+ * herdar so o `alt` da imagem, que descreve a cena e nao a acao.
  */
 function Print({ arquivo, alt }: { arquivo: string; alt: string }) {
   return (
-    <img
-      data-print={arquivo}
-      src={arquivo}
-      alt={alt}
-      width={1600}
-      height={1000}
-      loading="lazy"
-      decoding="async"
-      className="aspect-[16/10] w-full border border-fio bg-fio/10 object-cover"
-    />
+    <a
+      href={arquivo}
+      target="_blank"
+      rel="noreferrer noopener"
+      aria-label="Abrir esta imagem em tamanho real"
+      className="block"
+    >
+      <img
+        data-print={arquivo}
+        src={arquivo}
+        alt={alt}
+        width={1600}
+        height={1000}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[16/10] w-full border border-fio bg-fio/10 object-cover"
+      />
+    </a>
   );
 }
 
