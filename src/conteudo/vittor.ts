@@ -1,12 +1,11 @@
 /**
  * Quem é o Vittor, e como falar com ele.
  *
- * Mesma regra do resto do conteúdo: nada entra sem ser verdade conferida. O
- * site vai para o ar antes de ele entregar os dados de contato de verdade, e
- * hoje nenhum dos cinco campos abaixo (whatsapp, email, linkedin, github,
- * curriculo) existe de fato, então todos nascem `null`. É esse `null` que faz
- * o componente esconder o botão de contato em vez de publicar um link morto
- * na frente de um recrutador.
+ * Mesma regra do resto do conteúdo: nada entra sem ser verdade conferida.
+ * Quatro dos cinco campos abaixo foram entregues pelo próprio Vittor em
+ * 27/12/2026 e carimbados nessa data. O `curriculo` continua `null`, porque o
+ * PDF ainda não existe, e é esse `null` que faz o componente esconder o botão
+ * em vez de publicar um link morto na frente de um recrutador.
  *
  * "Esta string parece um placeholder?" não tem resposta confiável: nenhuma
  * lista de palavras separa `nome@empresa.com` de um e-mail de verdade, e todo
@@ -19,10 +18,10 @@
  * exige esse carimbo em todo campo não nulo, e o rejeita se faltar, se não
  * for uma data válida, ou se for uma data no futuro.
  *
- * Tarefa 10, ao preencher qualquer um destes campos: escreva `valor` e
- * `conferidoEm` na MESMA edição. `conferidoEm` não é a data de hoje nem a
- * data do commit: é a data em que uma pessoa, você, conferiu esse dado com o
- * Vittor. Sem essa conferência, o campo continua `null`.
+ * Ao preencher qualquer um destes campos: escreva `valor` e `conferidoEm` na
+ * MESMA edição. `conferidoEm` não é a data de hoje nem a data do commit: é a
+ * data em que uma pessoa conferiu esse dado com o Vittor. Sem essa
+ * conferência, o campo continua `null`.
  */
 
 type Contato = { valor: string; conferidoEm: string } | null;
@@ -54,13 +53,15 @@ export const VITTOR: Vittor = {
    * `valor` é só DDD mais número, 10 ou 11 dígitos, SEM o código do país
    * (ex.: `61985300014`, igual ao do site da barbearia). `55` fica fixo
    * dentro de `linkWhatsApp`, então não repita o `55` aqui, senão o link sai
-   * `5555...` e o botão aponta para um número que não existe. Ainda não
-   * entregue.
+   * `5555...` e o botão aponta para um número que não existe.
+   *
+   * Entregue pelo Vittor em 27/12/2026 como +55 (61) 998502303, guardado aqui
+   * sem o 55 e sem pontuação.
    */
-  whatsapp: null,
-  email: null,
-  linkedin: null,
-  github: null,
+  whatsapp: { valor: '61998502303', conferidoEm: '2026-12-27' },
+  email: { valor: 'vittorborbadavi.vb@gmail.com', conferidoEm: '2026-12-27' },
+  linkedin: { valor: 'https://www.linkedin.com/in/vittorborba/', conferidoEm: '2026-12-27' },
+  github: { valor: 'https://github.com/Borba99', conferidoEm: '2026-12-27' },
   /** `valor` é o link do PDF do currículo, hospedado fora deste repositório. */
   curriculo: null,
 };

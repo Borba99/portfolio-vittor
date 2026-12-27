@@ -24,7 +24,11 @@
 export const HISTORIA: { frase: string; paragrafos: string[] } = {
   frase: 'Comecei a programar em 2024, na faculdade. Os sistemas eu fui buscar sozinho, fora dela.',
   paragrafos: [
-    'Comecei a programar em 2024, na faculdade. Curso Engenharia de Software na Católica (UCB) e ainda não me formei.',
+    // Nao repita aqui a primeira oracao da `frase`. Ate 27/12/2026 este
+    // paragrafo comecava com "Comecei a programar em 2024, na faculdade.",
+    // exatamente as mesmas palavras da frase grande logo acima, e na tela o
+    // texto parecia ter sido colado duas vezes.
+    'Curso Engenharia de Software na Católica (UCB) e ainda não me formei.',
     'Os cinco sistemas deste site eu fui buscar sozinho, fora da faculdade. Nenhum deles é trabalho de disciplina: a faculdade é onde aprendi, não de onde saiu o que construí.',
     'O primeiro trabalho pago foi o SGF, da transportadora A3, em maio de 2026. De lá para cá, fiz cinco sistemas em sete meses.',
   ],

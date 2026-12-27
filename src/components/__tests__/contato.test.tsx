@@ -1,15 +1,44 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-
-import { Contato } from '@/components/Contato';
-import { VITTOR } from '@/conteudo/vittor';
+import { describe, expect, it, vi } from 'vitest';
 
 /**
- * O fechamento da página, com os dados de contato de verdade: hoje os cinco
- * campos de VITTOR são `null`, e é esse o estado que este arquivo cobre. O
- * ramo com os campos preenchidos mora em `contato-preenchido.test.tsx`, do
- * mesmo jeito que a BarraTopo e a Capa já separam os dois ramos.
+ * O fechamento da página quando NENHUM contato foi conferido ainda.
+ *
+ * Esse deixou de ser o estado do arquivo de verdade: o Vittor entregou
+ * WhatsApp, e-mail, LinkedIn e GitHub em 27/12/2026, e os quatro estão
+ * carimbados em `vittor.ts`. O ramo cheio mora em `contato-preenchido.test.tsx`.
+ *
+ * Mas o estado vazio continua alcançável e continua precisando de guarda: o
+ * `curriculo` segue nulo hoje, e qualquer campo volta a ser nulo no dia em que
+ * alguém não conseguir reconferir um dado. A regra que este arquivo protege
+ * vale nos dois casos: contato sem valor não vira botão desabilitado, não vira
+ * "em breve" e não vira âncora morta. Ele simplesmente não existe.
+ *
+ * Por isso os dados entram por mock do módulo de conteúdo, do mesmo jeito que
+ * o arquivo irmão faz para o ramo cheio. Antes deste mock o teste lia o
+ * `vittor.ts` de verdade e passou a falhar no minuto em que os contatos
+ * chegaram, que é o teste reclamando do dado em vez de reclamar do código.
  */
+
+vi.mock('@/conteudo/vittor', () => {
+  const VITTOR = {
+    nome: 'Vittor Borba',
+    papel: 'Desenvolvedor júnior',
+    credencial: 'Cursando Engenharia de Software na Católica (UCB)',
+    whatsapp: null,
+    email: null,
+    linkedin: null,
+    github: null,
+    curriculo: null,
+  };
+  return {
+    VITTOR,
+    CONVITE_WHATSAPP: 'Olá, Vittor. Vi seu site e queria conversar sobre um trabalho.',
+    linkWhatsApp: () => null,
+  };
+});
+
+const { Contato } = await import('@/components/Contato');
 
 describe('contato, sem nenhum dado conferido', () => {
   it('só mostra o botão de um contato que existe', () => {
@@ -23,19 +52,15 @@ describe('contato, sem nenhum dado conferido', () => {
   /**
    * A garantia de verdade do estado vazio: com os cinco campos nulos, não
    * aparece absolutamente nenhum link, nem a fileira (o `<div>` de botões) que
-   * os envolveria. Sem esta asserção, o teste acima nunca falha de verdade
-   * hoje, porque o `if (botao)` nunca entra: um `<button disabled>`, um
-   * `<span>` "em breve" ou uma âncora com `href="#"` e outro nome acessível
-   * passariam batido. Esta é a asserção que morde.
+   * os envolveria. Sem esta asserção, o teste acima nunca falha de verdade,
+   * porque o `if (botao)` nunca entra: um `<button disabled>`, um `<span>`
+   * "em breve" ou uma âncora com `href="#"` e outro nome acessível passariam
+   * batido. Esta é a asserção que morde.
    */
   it('não renderiza nenhum link, nem a fileira que os envolveria, enquanto nenhum contato existir', () => {
     const { container } = render(<Contato />);
     expect(screen.queryAllByRole('link')).toHaveLength(0);
     expect(container.querySelector('.flex-wrap')).toBeNull();
-  });
-
-  it('o botão de currículo some enquanto o pdf não existe', () => {
-    expect(VITTOR.curriculo === null || VITTOR.curriculo.valor.endsWith('.pdf')).toBe(true);
   });
 
   /**

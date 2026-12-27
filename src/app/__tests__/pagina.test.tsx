@@ -54,7 +54,10 @@ it('a navegacao tabula na ordem declarada: marca, secoes, contato', () => {
   render(<BarraTopo />);
   const navegacao = screen.getByRole('navigation', { name: /seções do site/i });
   const textos = Array.from(navegacao.querySelectorAll('a')).map((a) => a.textContent);
-  expect(textos).toEqual(['Vittor', 'Projetos', 'História', 'Contato']);
+  // O WhatsApp entrou na ponta em 27/12/2026, quando o numero foi conferido.
+  // Enquanto ele era nulo o link nem chegava a ser renderizado e esta lista
+  // tinha quatro nomes. A ordem dos quatro primeiros nao mudou.
+  expect(textos).toEqual(['Vittor', 'Projetos', 'História', 'Contato', 'WhatsApp']);
   expect(navegacao.innerHTML, 'o arranjo voltou a usar order do CSS').not.toMatch(
     /class="[^"]*\border-\d/,
   );
