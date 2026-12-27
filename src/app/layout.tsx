@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { Inter_Tight } from 'next/font/google';
 import './globals.css';
 
-/* A fonte display do titulo enorme: peso 800/900 de verdade, pensada para
-   tracking apertado em tamanho grande. So os pesos pesados entram, porque
-   .display e o unico lugar que a usa. */
+/* A fonte display do titulo enorme: peso 800 de verdade, pensada para
+   tracking apertado em tamanho grande. So o peso 800 entra: e o unico que
+   qualquer classe do site pede (.display, .titulo-secao, .titulo-projeto e
+   .numero sao todas font-weight: 800), entao o 900 seria um arquivo de fonte
+   a mais baixado de graça numa pagina que o proprio spec quer leve no 4G. */
 const interTight = Inter_Tight({
   subsets: ['latin'],
-  weight: ['800', '900'],
+  weight: ['800'],
   display: 'swap',
   variable: '--fonte-display',
 });
