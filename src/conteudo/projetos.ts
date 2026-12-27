@@ -35,10 +35,14 @@
  *
  * As imagens de `prints` são capturas dos sistemas rodando nesta máquina, cada
  * um contra um banco semeado com dado inventado, e moram em
- * `public/projetos/<slug>/`. Nenhuma delas foi montada à mão, e nenhuma carrega
- * nome, telefone, documento, placa, endereço ou valor de cliente de verdade. O
- * Turno da Madrugada é o único sem imagem: o motivo está escrito no `prints`
- * dele.
+ * `public/projetos/<slug>/`. Nenhuma carrega nome, telefone, documento, placa,
+ * endereço ou valor de cliente de verdade. Uma exceção à captura única:
+ * `barbearia-do-para/02.webp` é montagem de três capturas do celular lado a
+ * lado, porque o agendamento ali é tela de celular, e três telas dizem o fluxo
+ * inteiro que uma só não diz; o `alt` dela já avisa que são três telas, então
+ * a montagem é honesta com quem olha, e esta nota existe para que o comentário
+ * também seja. O Turno da Madrugada é o único sem imagem: o motivo está
+ * escrito no `prints` dele.
  */
 
 import type { Projeto } from '@/lib/projeto';
