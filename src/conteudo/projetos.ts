@@ -83,7 +83,7 @@ export const PROJETOS: readonly Projeto[] = [
     prints: [
       {
         arquivo: '/projetos/sgf/01.webp',
-        alt: 'Painel do SGF com os indicadores do mês, a receita dos últimos seis meses e a lista de fretes recentes.',
+        alt: 'Painel do SGF com os indicadores do mês, a curva de receita dos últimos seis meses, o gráfico de fretes, toneladas e receita por mês, e a lista de fretes recentes.',
       },
       {
         arquivo: '/projetos/sgf/02.webp',
