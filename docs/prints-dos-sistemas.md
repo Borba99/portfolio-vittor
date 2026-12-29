@@ -412,3 +412,101 @@ ambiente de teste.
   deferidos pelo revisor.
 - Possível recaptura da Ultra Imagens, se o dono decidir que a paciente
   "Ana Ribeiro" com histórico "Próstata" incomoda. Não fiz nada sobre isso.
+
+---
+
+# Recaptura das duas imagens com defeito (29/12/2026)
+
+Status desta rodada: **DONE**
+
+## Os dois defeitos
+
+**`barbearia-do-para/02.webp`.** A montagem das tres telas de celular estava
+desalinhada: cada painel tinha uma altura, o do meio comecava sem o cabecalho e
+vazava pela borda de baixo, e o da direita entrava com o titulo "2. QUE DIA E
+QUE HORA" cortado ao meio, perdia a ultima coluna da regua de dias e encostava
+na borda direita da imagem. So o painel da esquerda estava inteiro.
+
+**`ultra-imagens/01.webp`.** A paciente "Ana Ribeiro" aparecia com o historico
+"Ultimo: 17/12/2026 - Prostata +1" enquanto recebia Obstetrica e Transvaginal.
+Nenhum dado real vazou ali, mas e um absurdo clinico na tela, e quem percebe
+passa a duvidar das outras onze imagens.
+
+## O que foi corrigido na raiz, e nao so na foto
+
+O historico incoerente nao era acaso da captura: a carga de demonstracao da
+Ultra Imagens (`prisma/seed-demo.ts`) sorteava qualquer procedimento do
+catalogo para qualquer paciente, ignorando o campo `sexo`, que ja existia no
+modelo `Paciente`. Agora cada paciente da carga nasce com sexo e o sorteio so
+oferece o que serve: prostata e bolsa escrotal para homem; transvaginal,
+obstetrica, mamaria, pelvica, morfologica, citologia e colposcopia para mulher;
+o resto para os dois. Conferido no banco depois de semear: 2 prostatas, ambas
+em paciente homem, e nenhuma mulher com exame de homem.
+
+Commit no repositorio da clinica: `d2745ef` "fix: a demonstracao nao sorteia
+mais exame de homem para mulher". O `src/components/Trilho.tsx` foi editado
+para o endereco inventado antes da captura e devolvido ao original depois
+(`git status` limpo, so o seed modificado e comitado).
+
+## Ultra Imagens, imagem nova
+
+Mesma tela (nova guia), mesmo enquadramento, 1600 por 1000, preto e branco.
+Paciente **Luzia Barbosa**, cujo ultimo atendimento foi Transvaginal mais
+Morfologica do 1o trimestre: a guia nova de Obstetrica (R$ 220,00) e
+Transvaginal (R$ 200,00) le como acompanhamento de gestacao. Pagamento dividido
+em R$ 220,00 dinheiro e R$ 200,00 Pix, diferenca zero. Guia 3235, data
+29/12/2026. Rodape do trilho com o endereco inventado
+("Av. das Palmeiras, 250 / Centro, Vila Exemplo-PI / (89) 90000-0000").
+
+## Barbearia, imagem nova
+
+Os tres paineis agora tem o mesmo tamanho (420 por 790 de tela de celular,
+capturados em 2x e reduzidos para 460 por 865), com 55px de folga entre eles e
+nas laterais e 68px em cima e embaixo, numa tela de 1600 por 1000 do papel do
+site. Nenhum painel encosta na borda.
+
+O corte de cada painel foi escolhido a partir da medicao da propria pagina, de
+modo que todos caiam em espaco vazio e nenhum texto ou linha de botoes seja
+fatiado:
+
+| Painel | Estado da pagina | Altura da pagina | Recorte |
+|---|---|---|---|
+| 1 | so a lista de servicos | 808 | 0 a 790, termina na area vazia abaixo da lista |
+| 2 | servico e dia escolhidos | 894 | 100 a 890, comeca na folga acima do titulo "1." e termina na folga abaixo da ultima linha de horarios |
+| 3 | hora escolhida e ficha preenchida | 1263 | 464 a 1254, comeca na folga entre o titulo "2." e a regua de dias e termina 23px abaixo do botao de confirmar |
+
+O selo do modo de desenvolvimento do Next (a bolinha com o "N" no canto) foi
+escondido antes de capturar: ele nao existe em producao e cobria o cabecalho.
+
+**Dado inventado que aparece na imagem.** Os quatro servicos e precos da
+semente (R$ 25,00 / 20,00 / 50,00 / 10,00), o cliente `Ricardo Matos`, telefone
+`(61) 99000-1234`, `Corte + Barba` em `30/12` as `14:30` por `R$ 50,00`. O
+endereco e o WhatsApp da loja no banco estavam nos valores de exemplo da
+semente (`Quadra 7, Conjunto B, Loja 12, Centro, Cidade Exemplo, DF` e
+`61900000000`) e as tres telas nao mostram o rodape mesmo assim.
+
+## O que o Vittor precisa conferir
+
+| Imagem | O que olhar |
+|---|---|
+| `ultra-imagens/01.webp` | A paciente Luzia Barbosa e o historico "Ultimo: 25/12/2026 - Transvaginal +1". Os dois procedimentos e os valores. Nenhum nome da sua lista de pacientes de verdade. |
+| `barbearia-do-para/02.webp` | Os quatro servicos e precos: confirme de novo que sao os precos de mentira do sistema. O nome Ricardo Matos e o telefone (61) 99000-1234. |
+
+## Testes
+
+`npx vitest run` no portfolio: 11 arquivos, 92 testes, tudo passa. Os `alt` das
+duas imagens continuam verdadeiros e nao precisaram mudar: o da Ultra fala em
+"dois procedimentos lancados e o pagamento dividido entre dinheiro e Pix", e o
+da Barbearia em "o servico, o dia com os horarios livres e a confirmacao com
+nome e telefone".
+
+## Estado dos ambientes depois da rodada
+
+- `ultra-imagens`: so `prisma/seed-demo.ts` mudou, e esta comitado. O banco
+  local ficou com a carga de demonstracao; `npm run seed` devolve o sistema
+  vazio.
+- `barbearia-do-para`: nada do repositorio foi tocado. O banco local ficou com
+  a carga de demonstracao (`npm run db:seed:demo`). A arvore ja tinha
+  alteracoes nao comitadas na tipografia do painel, de outra sessao, e elas nao
+  encostam na pagina de agendamento.
+- Os servidores de desenvolvimento que subi foram encerrados.
