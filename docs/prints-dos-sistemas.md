@@ -510,3 +510,118 @@ nome e telefone".
   alteracoes nao comitadas na tipografia do painel, de outra sessao, e elas nao
   encostam na pagina de agendamento.
 - Os servidores de desenvolvimento que subi foram encerrados.
+
+---
+
+# As doze imagens refeitas em cor (30/12/2026)
+
+Status desta rodada: **DONE**
+
+## Por que
+
+O Vittor pediu a cor real dos sistemas. As imagens nasciam coloridas e eram
+convertidas para preto e branco na gravacao, entao a cor nao era uma chave para
+ligar: dez das doze nao existiam mais em cor e precisaram de recaptura, com cada
+sistema no ar de novo.
+
+Foi mostrada a ele, antes, uma pagina com as duas imagens que ainda existiam em
+cor nos tres tratamentos possiveis (preto e branco, cor cheia, e cinza que
+colore no ponteiro). Ele escolheu cor cheia.
+
+## Sistema por sistema
+
+### Ultra Imagens (3 imagens)
+
+Carga de demonstracao semeada de novo no dia, para o painel nao abrir com "0
+guias lancadas hoje". Paciente da guia: **Josefa Martins**, ultimo atendimento
+em 28/12 com Obstetrica, recebendo Obstetrica e Transvaginal, pagamento
+dividido em R$ 220,00 dinheiro e R$ 200,00 Pix. O endereco do trilho foi
+trocado pelo inventado antes de capturar e devolvido depois (`git status`
+limpo).
+
+As tres telas sairam da mesma rodada e do mesmo banco, entao os numeros batem
+entre si: contrato 001/2026 com 61% consumido, R$ 143.450,00 contratado,
+R$ 87.230,00 executado, R$ 56.220,00 de saldo.
+
+### Barbearia do Para (3 imagens)
+
+Semente do dia, endereco e WhatsApp de exemplo gravados no banco antes da foto.
+Painel do dia com R$ 165,00, 5 cortes, 1 falta; agendamento no celular com
+Corte + Barba em 31/12 as 14:30 para "Ricardo Matos", telefone
+(61) 99000-1234; fechamento do dia com a quebra por forma de pagamento.
+
+**O painel saiu com uma alteracao nao commitada** que estava na pasta, de outra
+sessao: a escala de tipografia do painel (`dado-xl`, `dado-lg`, `dado-md`), que
+deixa os numeros um pouco menores e todos no mesmo sistema. Decisao do Vittor
+em 30/12: manter, porque e o sistema como ele esta na maquina dele hoje.
+
+**A montagem das tres telas de celular deixou de ter cortes fixos.** Os numeros
+de ontem (0, 100, 464) quebraram hoje, porque a pagina muda de altura conforme
+o dia tem mais ou menos horario livre. Agora o script mede a pagina, lista onde
+nao ha texto, botao nem imagem, e escolhe sozinho uma altura de painel que
+sirva para as tres telas com corte limpo em todas.
+
+### Pedidos de Compra (3 imagens)
+
+Ambiente ponta a ponta do proprio projeto, banco `pedidos_e2e`. Duas
+descobertas desta rodada, que valem para a proxima:
+
+1. **A API apaga e semeia o banco toda vez que sobe.** Renomear no banco antes
+   de rodar o Playwright nao adianta: o renome tem que acontecer dentro do
+   teste, depois do servidor de pe. O roteiro de captura abre uma conexao
+   `pg` e roda os updates ali.
+2. **As duas suites tambem limpam o banco no inicio.** Para a tela ter
+   movimento, as suites e a captura tem que rodar na mesma chamada:
+   `npx playwright test --project=desktop ciclo-de-compra relatorios-e-dashboard zz-cor`.
+
+Alem dos dois ciclos das suites, o roteiro cria uma terceira OC pela tela
+(Distribuidora Monte Claro, 400 x R$ 3,20) e mais duas pela API (Chapa
+galvanizada e Tubo quadrado), para o painel ter o que mostrar: 5 OCs,
+R$ 15.568,00 comprado, R$ 14.468,00 pendente, 5 itens em backorder.
+
+O guarda contra o nome do arnes continua: cada captura le o texto visivel e
+falha se achar "E2E" ou "teste" na tela.
+
+### SGF (3 imagens)
+
+O banco `sgf_demo` da rodada de 23/12 ainda existia no conteiner, com os mesmos
+91 fretes e 72 despesas. Isso poupou reescrever a semente e, melhor, **manteve
+os numeros**: o dashboard continua com 9 fretes no mes, R$ 26.006,32,
+248,119 t e 4.560 km, exatamente como na imagem em preto e branco.
+
+A senha do usuario de demonstracao nao existia mais em lugar nenhum; foi
+gravado um hash novo direto no banco de demonstracao para poder entrar. O
+`backend/.env` apontou para `sgf_demo` durante a captura e voltou para `sgf_db`
+depois, confirmado por leitura do arquivo. O repositorio do SGF esta limpo.
+
+**O que muda na conferencia:** a tela de relatorios do ano agora mostra
+R$ 309.366,99 de receita, R$ 130.278,03 de despesa, R$ 179.088,96 de lucro, 91
+fretes e 2.735,601 t. Os valores da tabela de conferencia da primeira rodada
+(R$ 308.031,87 / R$ 129.863,61 / R$ 178.168,26 / 90 fretes / 2715,193 t) estao
+vencidos: a diferenca e um frete e uma despesa a mais que entraram no banco
+durante a sessao de 23/12.
+
+## Peso e formato
+
+As doze continuam 1600 por 1000, webp, e todas abaixo do teto de 180 KB. A cor
+engorda o arquivo: a mais pesada agora e `sgf/02.webp`, com 128 KB, contra as
+83 KB da mais pesada em preto e branco. Suite do portfolio: 12 arquivos, 100
+testes, tudo passa.
+
+## O que o Vittor precisa conferir
+
+A pergunta e a mesma de sempre, imagem por imagem: tem aqui algum nome,
+telefone, documento, placa, endereco, e-mail ou valor que eu reconheca de
+cliente de verdade? As tabelas das rodadas anteriores continuam valendo para o
+conteudo; o que mudou foi a cor, e no SGF os totais do ano.
+
+## Estado dos ambientes
+
+- `ultra-imagens`: `git status` limpo, `src/components/Trilho.tsx` restaurado.
+- `barbearia-do-para`: nada do repositorio foi tocado; segue com a alteracao de
+  tipografia nao commitada que ja estava la.
+- `pedidos-compra`: `git status` limpo, o `zz-cor.spec.ts` temporario foi
+  apagado.
+- `sgf-sistema-fretes`: `git status` limpo, `backend/.env` de volta em `sgf_db`.
+- Servidores de desenvolvimento encerrados; conteineres do Docker de pe.
+
