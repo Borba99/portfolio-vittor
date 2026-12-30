@@ -113,6 +113,16 @@ describe('movimento', () => {
     ).toBe(true);
   });
 
+  it('a cascata do caso completo também respeita quem pediu menos movimento', () => {
+    expect(CSS, 'a cascata do caso completo sumiu do CSS').toContain('.corpo-caso > *');
+    expect(
+      blocosDe('@media (prefers-reduced-motion: no-preference)').some((bloco) =>
+        bloco.includes('.corpo-caso > *'),
+      ),
+      'a cascata do caso completo está fora da guarda de movimento reduzido',
+    ).toBe(true);
+  });
+
   it('faixa de rolagem é medida em pixels, nunca em porcentagem', () => {
     for (const faixa of FAIXAS) {
       expect(faixa, `${faixa.trim()} usa porcentagem`).not.toMatch(/\d%/);

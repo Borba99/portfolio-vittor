@@ -507,13 +507,78 @@
       block-size: 0;
       overflow: clip;
       transition:
-        block-size 260ms var(--ease-tinta),
-        content-visibility 260ms var(--ease-tinta);
+        block-size 440ms var(--ease-tinta),
+        content-visibility 440ms var(--ease-tinta);
       transition-behavior: allow-discrete;
     }
 
     details[open]::details-content {
       block-size: auto;
     }
+  }
+}
+
+/* Dentro do caso aberto, o texto nao aparece de uma vez: cada paragrafo sobe e
+   assenta, um logo atras do outro. E o mesmo gesto de `.revela`, a tinta
+   assentando, so que disparado por clique em vez de rolagem, entao o bloco
+   aberto le como continuacao da pagina em vez de caixa que piscou. A altura
+   sozinha, logo acima, abre o espaco mas entrega o texto ja inteiro la dentro,
+   e e justamente isso que nao parecia abrir nada.
+
+   Sobe 8 pixels, e nao os 12 de `assenta`, porque aqui o deslocamento acontece
+   dentro de uma caixa que esta crescendo em altura ao mesmo tempo: os dois
+   movimentos se somam, e com 12 o texto ainda esta chegando depois da caixa ja
+   parada. Por isso o keyframe e proprio, e o nome comeca por `caso` para nao
+   colidir com a busca por `@keyframes assenta` do movimento.test.ts.
+
+   Os atrasos nao sao uniformes (0, 100, 185, 260, 320): o passo encurta, senao
+   a cascata vira fila esperando a vez. Do quinto filho em diante todos entram
+   junto com o quinto, que e o teto: a grade de prints extra e o caso mais
+   longo nao podem transformar a abertura em espera. Do clique ao ultimo
+   paragrafo parar da 700ms, quase todo ele sobreposto aos 440ms da altura.
+
+   Esse ritmo foi escolhido olhando tres velocidades lado a lado, e e o mais
+   lento das tres de proposito. Passa do teto de 300ms que vale para botao,
+   menu e dica, e passa porque nao e nenhum dos tres: e um texto longo se
+   abrindo, mais perto de uma gaveta, e ninguem abre o caso completo vinte
+   vezes numa visita. Nas duas velocidades mais rapidas a abertura parecia um
+   solavanco em vez de um movimento.
+
+   `both` no fill mode nao e enfeite: sem ele o paragrafo com atraso fica
+   visivel ate a animacao comecar, e a cascata some. Com ele, o estado inicial
+   vale durante o atraso, e o final fica depois. Nada aqui esconde texto fora
+   deste bloco: fechado, o `<details>` ja nao mostrava nada mesmo, e quem pediu
+   menos movimento nao entra na regra e recebe o texto parado e inteiro. */
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > .corpo-caso > * {
+    animation: caso-assenta 380ms var(--ease-tinta) both;
+  }
+
+  details[open] > .corpo-caso > *:nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  details[open] > .corpo-caso > *:nth-child(3) {
+    animation-delay: 185ms;
+  }
+
+  details[open] > .corpo-caso > *:nth-child(4) {
+    animation-delay: 260ms;
+  }
+
+  details[open] > .corpo-caso > *:nth-child(n + 5) {
+    animation-delay: 320ms;
+  }
+}
+
+@keyframes caso-assenta {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

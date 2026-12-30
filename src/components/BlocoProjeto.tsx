@@ -22,7 +22,10 @@ import { ROTULO, type Projeto } from '@/lib/projeto';
  *    o desenho em vez de mentir com a palavra.
  * 2. O caso completo e um `<details>`, que abre sem JavaScript e ja chega
  *    acessivel. Fechado por padrao porque sao quatro paragrafos densos vezes
- *    cinco projetos: aberto, a pagina vira um documento e ninguem le.
+ *    cinco projetos: aberto, a pagina vira um documento e ninguem le. O
+ *    `corpo-caso` existe so para o CSS: a altura ja abria animada, mas o texto
+ *    chegava inteiro de uma vez dentro dela, e e por essa classe que cada
+ *    paragrafo assenta em cascata ao abrir, o mesmo gesto do resto da pagina.
  * 3. O print troca de lado conforme a `ordem`, e a troca e feita por colocacao
  *    em grade (`col-start`), nunca por `order` do CSS. Mesma regra da
  *    navegacao da BarraTopo: a ordem do documento continua sendo a ordem de
@@ -154,7 +157,7 @@ export function BlocoProjeto({ projeto }: { projeto: Projeto }) {
               </span>
             </summary>
 
-            <div className="pb-4">
+            <div className="corpo-caso pb-4">
               {projeto.caso.map((paragrafo) => (
                 <p key={paragrafo} className="mt-5 max-w-[68ch] text-tinta-suave">
                   {paragrafo}
