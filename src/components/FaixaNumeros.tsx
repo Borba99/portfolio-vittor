@@ -169,7 +169,7 @@ export function FaixaNumeros() {
         </h2>
         {/* O fio da faixa escura usa a cor do texto apagado, e nao a cor fio:
             fio foi medido contra o papel e sobre a tinta ele quase some. */}
-        <div aria-hidden="true" className="fio mt-3 w-10 bg-apagado" />
+        <div aria-hidden="true" className="fio fio-desenha mt-3 w-10 bg-apagado" />
 
         <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-12 sm:mt-14 sm:grid-cols-4 sm:gap-x-10">
           {numerosDa(PROJETOS).map(({ valor, sufixo, rotulo, detalhe }) => (
@@ -180,7 +180,7 @@ export function FaixaNumeros() {
             // durante o carregamento, a reserva e mais larga e empurra a
             // pagina para a rolagem horizontal que o largura.test.ts probe.
             <li key={rotulo} className="min-w-0">
-              <p className="numero">
+              <p className="numero imprime">
                 {valor}
                 {sufixo !== undefined && <span className="numero-sufixo"> {sufixo}</span>}
               </p>

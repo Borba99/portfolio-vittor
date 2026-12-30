@@ -62,7 +62,7 @@ function Print({ arquivo, alt }: { arquivo: string; alt: string }) {
       target="_blank"
       rel="noreferrer noopener"
       aria-label="Abrir esta imagem em tamanho real"
-      className="block"
+      className="cartao-print"
     >
       <img
         data-print={arquivo}
@@ -72,7 +72,7 @@ function Print({ arquivo, alt }: { arquivo: string; alt: string }) {
         height={1000}
         loading="lazy"
         decoding="async"
-        className="aspect-[16/10] w-full border border-fio bg-fio/10 object-cover"
+        className="aspect-[16/10] w-full bg-fio/10 object-cover"
       />
     </a>
   );
@@ -112,7 +112,7 @@ export function BlocoProjeto({ projeto }: { projeto: Projeto }) {
             texto dele e espremido. Medido com o caso completo aberto em 360:
             sem o `min-w-0` a coluna virava 442 pixels e a pagina ganhava 123
             de rolagem lateral. Vale para os dois itens da grade. */}
-        <div className={`min-w-0 lg:row-start-1 ${colunaDoTexto}`}>
+        <div className={`revela min-w-0 lg:row-start-1 ${colunaDoTexto}`}>
           <p className="rotulo text-tinta-suave">{numero}</p>
 
           <h3 className="titulo-projeto mt-5 uppercase">{projeto.titulo}</h3>
@@ -174,7 +174,7 @@ export function BlocoProjeto({ projeto }: { projeto: Projeto }) {
 
         {principal && (
           <figure
-            className={`min-w-0 lg:row-start-1 ${printEsquerda ? 'lg:col-start-1' : 'lg:col-start-2'}`}
+            className={`revela-foto min-w-0 lg:row-start-1 ${printEsquerda ? 'lg:col-start-1' : 'lg:col-start-2'}`}
           >
             <Print arquivo={principal.arquivo} alt={principal.alt} />
           </figure>

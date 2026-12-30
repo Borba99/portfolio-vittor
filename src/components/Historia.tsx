@@ -37,9 +37,9 @@ export function Historia() {
         <h2 id="historia-titulo" className="rotulo text-apagado">
           História
         </h2>
-        <div aria-hidden="true" className="fio mt-3 w-10 bg-apagado" />
+        <div aria-hidden="true" className="fio fio-desenha mt-3 w-10 bg-apagado" />
 
-        <div className="mt-10 grid gap-12 sm:mt-14 lg:grid-cols-2 lg:gap-20">
+        <div className="revela mt-10 grid gap-12 sm:mt-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <p className="frase-historia font-serif italic">{HISTORIA.frase}</p>
 

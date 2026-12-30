@@ -52,7 +52,7 @@ export function Contato() {
   return (
     <section id="contato" aria-labelledby="contato-titulo" className="limite py-16 sm:py-24">
       <p className="rotulo text-tinta-suave">Contato</p>
-      <div aria-hidden="true" className="fio mt-3 w-10" />
+      <div aria-hidden="true" className="fio fio-desenha mt-3 w-10" />
 
       <h2 id="contato-titulo" className="titulo-secao mt-8 uppercase">
         Vamos conversar

@@ -35,6 +35,15 @@
      papel). */
   --color-fio: #76705f;
 
+  /*
+   * A curva de todo movimento do site. Comeca rapido e assenta devagar, que e
+   * o que faz um elemento parecer que responde na hora em vez de arrastar. As
+   * curvas prontas do CSS (ease, ease-out) sao fracas demais para isso, e
+   * ease-in esta proibido aqui: ele atrasa justamente o primeiro instante,
+   * que e onde o olho esta.
+   */
+  --ease-tinta: cubic-bezier(0.23, 1, 0.32, 1);
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-display: var(--fonte-display), 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
 }
@@ -226,7 +235,285 @@
     transition: opacity 150ms ease;
   }
 
-  .botao:hover {
-    opacity: 0.8;
+  /* O botao afunda um tiquinho quando apertado. Serve de resposta imediata:
+     a interface avisa que ouviu, antes de a pagina rolar ou o WhatsApp abrir.
+     Rapido de proposito, 140ms: sensacao de toque, nao de animacao. */
+  .botao {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* A moldura e invisivel parada, porque e da cor do proprio bloco. Ela
+       existe para o botao continuar tendo contorno no instante em que vira
+       papel. */
+    border: 1px solid var(--color-tinta);
+    transition: transform 140ms var(--ease-tinta);
+  }
+
+  .botao:active {
+    transform: scale(0.97);
+  }
+
+  /* A INVERSAO DO BOTAO, em uma camada so e sem duplicar o texto.
+     
+     A camada e um retangulo cor de papel que entra da esquerda para a direita,
+     no sentido em que a palavra e lida, e que se mistura com o que esta
+     embaixo pelo modo `difference`: cada pixel vira a distancia entre as duas
+     cores. Sobre a tinta do fundo (#0a0a0a) a conta da papel; sobre as letras,
+     que ja sao papel, a conta da preto. Ou seja, a mesma camada troca fundo e
+     letra ao mesmo tempo, sem transicao de cor nenhuma e sem um segundo rotulo
+     escondido no HTML, que apareceria no `textContent` e quebraria quem le a
+     pagina por texto.
+
+     `isolation: isolate` prende a mistura dentro do botao: sem isso ela
+     alcanca o papel da secao atras dele. */
+  .botao::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-papel);
+    mix-blend-mode: difference;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 260ms var(--ease-tinta);
+    pointer-events: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .botao:hover::after {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  /* Pelo teclado a inversao tambem acontece: quem navega sem ponteiro tem o
+     mesmo sinal de "este e o botao em que estou". */
+  .botao:focus-visible::after {
+    clip-path: inset(0 0 0 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .botao::after {
+      transition: none;
+    }
+  }
+
+  /* Link sublinhado: o fio engrossa quando o ponteiro chega. E o menor
+     movimento do site inteiro, e e proposital. Sublinhado e a afordancia do
+     link, entao ele nao pode nascer escondido para "aparecer" no hover. */
+  a.rotulo.underline,
+  .resumo-caso {
+    transition: text-decoration-thickness 160ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    a.rotulo.underline:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ movimento
+
+   Tres gestos, e so tres, para a pagina inteira. Mais que isso vira parque de
+   diversoes, e este site e papel e tinta.
+
+   1. A TINTA ASSENTA  (.entrada, .revela)
+      O conteudo sobe 12 pixels e aparece. E o gesto de leitura: o bloco chega
+      na posicao em vez de piscar ali.
+
+   2. A TINTA IMPRIME  (.imprime)
+      Um corte de baixo para cima, como numero saindo da impressora. Mora so
+      na faixa preta dos numeros, que e onde a pagina levanta a voz. Gesto de
+      assinatura usado num lugar so: usado em todo lugar, deixaria de ser.
+
+   3. O FIO SE DESENHA  (.fio-desenha)
+      O fio curto embaixo de cada rotulo cresce da esquerda para a direita.
+      E o menor movimento do site e o mais repetido, de proposito: ele costura
+      as secoes sem disputar atencao com o texto.
+
+   Duas guardas valem para os tres:
+
+   - `prefers-reduced-motion`: quem pediu menos movimento nao recebe nenhum
+     destes. Nada fica escondido, so chega parado.
+   - `@supports (animation-timeline: view())`: os gestos presos a rolagem so
+     existem onde o navegador sabe faze-los sem JavaScript. Onde nao sabe, o
+     conteudo aparece normal. Nenhum texto deste site depende de animacao para
+     ser visto, que seria trocar prova por enfeite. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A capa, no carregamento. Os tres filhos da secao entram em cascata, com
+     70ms entre eles: curto o bastante para parecer um movimento so, longo o
+     bastante para a ordem de leitura aparecer (rotulo, titulo, acoes). */
+  .entrada > * {
+    animation: assenta 560ms var(--ease-tinta) backwards;
+  }
+
+  .entrada > *:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .entrada > *:nth-child(3) {
+    animation-delay: 150ms;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* As faixas abaixo sao medidas em PIXELS de rolagem, e nao em
+       porcentagem, e o motivo e um defeito que porcentagem produz de verdade.
+       Em porcentagem a faixa cresce junto com o elemento, entao um bloco alto
+       fica meia hora chegando, e, pior, um elemento no fim da pagina pode nao
+       ter rolagem suficiente para completar a propria faixa: ele trava no
+       meio da animacao e fica meio transparente para sempre. Medido aqui com
+       `entry 15% cover 32%`: a linha de contato, a ultima da pagina, parava em
+       45% de opacidade, com o botao do WhatsApp dentro.
+
+       Em pixels, todo elemento leva a mesma distancia de rolagem para
+       assentar, do primeiro ao ultimo, e a distancia e curta o bastante para
+       caber na sobra de qualquer um deles. */
+    .revela {
+      animation: assenta linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 220px;
+    }
+
+    .imprime {
+      animation: imprime linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 180px;
+    }
+
+    /* A cascata dos quatro numeros nao vem de atraso: em animacao presa a
+       rolagem, atraso nao existe. Vem de cada um comecar e terminar 40 pixels
+       de rolagem depois do anterior. */
+    li:nth-child(2) > .imprime {
+      animation-range: entry 40px entry 220px;
+    }
+
+    li:nth-child(3) > .imprime {
+      animation-range: entry 80px entry 260px;
+    }
+
+    li:nth-child(4) > .imprime {
+      animation-range: entry 120px entry 300px;
+    }
+
+    /* A foto do projeto entra com o mesmo corte dos numeros, de baixo para
+       cima, e numa distancia maior que a do texto ao lado: ela e a peca
+       pesada do bloco, e chegar um pouco depois do texto e o que faz os dois
+       parecerem um movimento so em vez de dois. */
+    .revela-foto {
+      animation: imprime linear both;
+      animation-timeline: view();
+      animation-range: entry 40px entry 320px;
+    }
+
+    .fio-desenha {
+      transform-origin: left;
+      animation: desenha-fio linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 120px;
+    }
+  }
+}
+
+@keyframes assenta {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* De baixo para cima, e nao da esquerda para a direita nem de cima para
+   baixo: numero se le pelo corpo inteiro de uma vez, e o corte subindo do
+   rodape do algarismo cresce como o proprio numero cresce. Descendo, a
+   mesma animacao vira cortina caindo, que diz o contrario. */
+@keyframes imprime {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes desenha-fio {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ------------------------------------------- estados de quem aponta e aperta
+
+   Movimento que responde a uma acao da pessoa, e nao a rolagem. Nao entra na
+   guarda de `prefers-reduced-motion` com o mesmo rigor dos tres gestos acima:
+   feedback de toque e compreensao, nao enfeite. O que ele nao tem e deslocar
+   coisa pela tela. */
+
+/* A foto, parada, e uma moldura com a imagem exatamente dentro dela. A moldura
+   mora no link, e nao na imagem, porque quem cresce no ponteiro e a caixa
+   inteira, moldura junto. */
+.cartao-print {
+  display: block;
+  border: 1px solid var(--color-fio);
+  transition:
+    transform 260ms var(--ease-tinta),
+    border-color 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* A foto inteira cresce 2% e sobe 4 pixels, como cartao levantado da mesa,
+     e a moldura escurece junto.
+
+     O caminho mais obvio seria esticar a imagem DENTRO de uma moldura parada,
+     que e o zoom de site de fotografia. Foi testado lado a lado com 3%, 6% e
+     10% e perde aqui por um motivo que vale escrever: estes prints sao telas
+     de sistema cheias de texto miudo, e esticar borra justamente a prova que
+     o visitante veio ver. Crescendo a caixa inteira, nenhum pixel e esticado
+     alem do proprio aumento, e o movimento aparece mais do que com 3% de
+     zoom. */
+  .cartao-print:hover {
+    transform: scale(1.02) translateY(-4px);
+    border-color: var(--color-tinta);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cartao-print:hover {
+      transform: none;
+    }
+  }
+}
+
+/* O "caso completo" abre e fecha com altura, em vez de aparecer de um golpe.
+   Precisa de duas coisas novas do CSS: `interpolate-size`, para `auto` virar
+   um valor que da para animar, e `::details-content`, que e a caixa que o
+   navegador desenha em volta do conteudo de um <details>. Onde faltar, o
+   bloco continua abrindo na hora, como sempre abriu. */
+@supports (interpolate-size: allow-keywords) and (selector(details::details-content)) {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      interpolate-size: allow-keywords;
+    }
+
+    details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 260ms var(--ease-tinta),
+        content-visibility 260ms var(--ease-tinta);
+      transition-behavior: allow-discrete;
+    }
+
+    details[open]::details-content {
+      block-size: auto;
+    }
   }
 }

@@ -23,7 +23,7 @@ export function ListaProjetos() {
   return (
     <section id="projetos" aria-labelledby="projetos-titulo" className="limite py-16 sm:py-24">
       <p className="rotulo text-tinta-suave">Projetos</p>
-      <div aria-hidden="true" className="fio mt-3 w-10" />
+      <div aria-hidden="true" className="fio fio-desenha mt-3 w-10" />
 
       <h2 id="projetos-titulo" className="titulo-secao mt-8 uppercase">
         Os sistemas, um por um

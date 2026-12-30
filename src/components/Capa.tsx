@@ -23,7 +23,7 @@ export function Capa() {
   const zap = linkWhatsApp(CONVITE_WHATSAPP);
 
   return (
-    <section className="limite pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <section className="entrada limite pt-10 pb-16 sm:pt-16 sm:pb-24">
       <div>
         {/* max-w em ch para o rotulo quebrar em duas linhas curtas, do jeito
             que a referencia empilha a legenda do canto. */}
